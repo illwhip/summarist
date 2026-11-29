@@ -9,7 +9,7 @@ export default function ListenButton({ id }){
     <Link href={`/app/bookPlayer/${id}`} >
       <button 
         className="read__book" 
-        onClick={() => dispatchEvent(bookOpen)}
+        // onClick={() => dispatchEvent(bookOpen)}
       >
         <SlMicrophone /> Listen
       </button>
