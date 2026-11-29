@@ -39,3 +39,18 @@ export async function findBook(id) {
   const library = [...selected, ...recommended, ...suggested]
   return library.find((book) => book.id === id)
 }
+
+export async function addFavorite() {
+
+  return 
+}
+
+export async function markedFinished() {
+
+  return 
+}
+
+export async function updateLibrary() {
+
+  return
+}

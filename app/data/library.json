@@ -1,0 +1,22 @@
+[
+  {
+    "id": "17",
+    "author": "Phillip",
+    "title": "GTA Life",
+    "subTitle": "Gaming hints and secrets",
+    "imageLink": "public/logo.png",
+    "audioLink": "",
+    "totalRating": 874,
+    "averageRating": 4.2,
+    "keyIdeas": 3,
+    "type": "audio and text",
+    "status": "premium",
+    "subscriptionRequired": true,
+    "summary": "Everything you need to know about living the GTA life",
+    "tags": ["Personal Success", "Tricks of the trade", "Hero mentality"],
+    "bookDescription": "Made up book to fill space",
+    "authorDescription": "Wicked smart dude",
+    "finished": true,
+    "favorited": true
+  }
+]

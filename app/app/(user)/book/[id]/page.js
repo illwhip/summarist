@@ -3,11 +3,10 @@ import { FaRegStar } from "react-icons/fa6"
 import { SlMicrophone } from "react-icons/sl"
 import { LuClock } from "react-icons/lu"
 import { HiOutlineLightBulb } from "react-icons/hi"
-import { BsBookmark } from "react-icons/bs"
-import { BsBookmarkFill } from "react-icons/bs"
 import { findBook } from "@/app/redux/functions"
 import ReadButton from "@/app/components/readButton"
 import ListenButton from "@/app/components/listenButton"
+import FavoriteBtn from "@/app/components/favoriteBtn"
 
 export default async function Book({ params }) {
   const { id } = await params
@@ -41,19 +40,9 @@ export default async function Book({ params }) {
           </div>
           <div className="book--options">
             <ReadButton id={book.id} />
-            <ListenButton id={book.id}/>          
+            <ListenButton id={book.id}/>                      
           </div>
-          {/* {isFavorite ?  
-            <button 
-              className="add--library" > 
-                <BsBookmark /> Add title to My Library
-            </button> 
-            : 
-            <button 
-              className="add--library" > 
-                <BsBookmarkFill /> Saved in My Library
-            </button>
-          }         */}
+          <FavoriteBtn />
         </div>
         <div className="book__cover--wrapper">
           <img src={book.imageLink} alt="Book cover" />
