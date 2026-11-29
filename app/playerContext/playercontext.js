@@ -8,7 +8,7 @@ const PlayerContextProvider = (props) => {
   const seekBg = useRef()
   const seekBar = useRef()
 
-  const [track, setTrack] = useState(bookRecording[0])
+  const [track, setTrack] = useState("")
   const [playStatus, setPlayStatus] = useState(false)
   const [time, setTime] = useState({
     currentTime: {
@@ -49,7 +49,7 @@ const PlayerContextProvider = (props) => {
   }
   
 
-  const advance = async () => {
+  const fastforward = async () => {
     audioRef.current.ontimeupdate = () => {
       setTime({
         currentTime: {
@@ -58,6 +58,10 @@ const PlayerContextProvider = (props) => {
         }
       })
     }
+  }
+
+  const seekBook = async (e) => {
+    audioRef.current.currentTime = ((e.nativeEvent.offsetX / seekBg.current.offsetWidth) * audioRef.current.duration)
   }
 
   useEffect(() => {
@@ -89,7 +93,8 @@ const PlayerContextProvider = (props) => {
     play, pause,
     playWithId,
     rewind, 
-    advance    
+    fastforward,
+    seekBook   
   }
 
   return (

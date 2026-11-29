@@ -1,15 +1,23 @@
 "use client"
 
+import { useContext } from "react"
 import { IoPlayCircleSharp } from "react-icons/io5"
 import { IoPauseCircleSharp } from "react-icons/io5"
+import { PlayerContext } from "../playerContext/playercontext"
 
-export default function Player() {
 
+export default function Player({ book }) {
+  const { seekBar, seekBg, playStatus, play, pause, time, rewind, fastforward, seekBook, setTrack } = useContext(PlayerContext)
+
+  setTrack(`${book.audioLink}`)
+ 
   return (
     <div className="player--container">
       <div className="book--playing">
-        <img src={book.img} alt="Book Cover" />
-        <div className="title_author">
+        <figure className="player--img--wrapper">
+          <img src={book.imageLink} alt="Book Cover" />
+        </figure>
+        <div className="title__author">
           <p>{book.title}</p>
           <p>{book.author}</p>
         </div>
@@ -33,12 +41,12 @@ export default function Player() {
         </button>
       </div>
       <div className="tracking--bar">
-          <p>{time.currentTime.minute}:{time.currentTime.second}</p>
-          <div ref={seekBg} onClick={seekBook} className="progress--bar">
-            <hr ref={seekBar} className="book--progress" />
-          </div>
-          <p>{time.totalTime.minute}:{time.totalTime.second}</p>
+        <p>{time.currentTime.minute}:{time.currentTime.second}</p>
+        <div ref={seekBg} onClick={seekBook} className="progress--bar">
+          <hr ref={seekBar} className="book--progress" />
         </div>
+        <p>{time.totalTime.minute}:{time.totalTime.second}</p>
+      </div>
     </div>
   )
 }

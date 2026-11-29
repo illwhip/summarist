@@ -343,6 +343,75 @@ body {
   transition: opacity 0.2s
 }
 
+/* favoriteBtn Component */
+
+.add--library {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0365f2;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 40px;
+  font-size: 18px;
+  transition: color .2s;
+}
+
+.add--library:hover {
+  color: #044298;
+}
+
+/* Player Component */
+
+.player--container {
+  width: 100vw;
+  height: 80px;
+  background-color: #042330;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 500;
+}
+
+.book--playing {
+  display: flex;
+}
+
+.title__author {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tracking--bar {
+  cursor: pointer;
+  width: 125px;
+  height: 4px;
+  background-color: #bac8ce;
+}
+
+.progress--bar {
+  width: 125px;
+  height: 4px;
+  background-color: #6b757b;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .book--playing {
+    flex-direction: column;
+  }
+}
+
+
 /* Pages: forYou, myLibrary, settings */
 
 .for__you--container,
@@ -615,35 +684,18 @@ body {
   line-height: 1.5;
 }
 
-.add--library {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #0365f2;
-  font-weight: 500;
-  cursor: pointer;
-  margin-bottom: 40px;
-  font-size: 18px;
-  transition: color .2s;
-}
-
-.add--library:hover {
-  color: #044298;
-}
-
 .player--summary {
   width: calc( 100% - 200px);
-  max-width: 1000px;
   font-size: 22px;
   color: #032b41;
   margin-top: 16px;
   border-top: 1px solid #e1e7ea;
   padding-top: 16px;
   white-space: pre-line;
-  display: flex;
-  flex-wrap: wrap;
+  overflow-wrap: normal;
+  min-width: 0;
+  max-width: 100%;
 }
-
 
 @media (max-width: 1200px) {
   .selected--book {
@@ -669,6 +721,7 @@ body {
   .player--container {
     transform: translateX(0px);
   }
+
   .selected--book {
     flex-direction: column;
     width: 100%;
@@ -688,7 +741,8 @@ body {
     font-size: 14px;    
   }
 
-  .book--summary {
+  .book--summary,
+  .player--summary {
     width: 100%;
   }
 
