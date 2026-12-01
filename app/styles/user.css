@@ -372,7 +372,8 @@ body {
   position: fixed;
   bottom: 0;
   z-index: 1000;
-  padding: 0 24px;
+  display: flex;
+  justify-content: center;
 }
 
 .player--content {
@@ -382,6 +383,12 @@ body {
   width: 100%;
   max-width: 1070px;
   margin: 0 auto;
+}
+
+.book--playing {
+  width: calc(100% / 3);
+  display: flex;
+  gap: 12px;
 }
 
 .book--cover--wrapper {
@@ -398,16 +405,10 @@ body {
   height: 48px;
 }
 
-.book--playing {
-  display: flex;
-  gap: 12px;
-}
-
 .title__author {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   color: #fff;
   gap: 4px;
 }
@@ -470,6 +471,10 @@ body {
     flex-direction: column;
     padding: 16px 24px;
     gap: 16px;
+  }
+
+  .book--playing {
+    width: auto;
   }
 }
 
@@ -799,7 +804,8 @@ body {
   }
 
   .book--author,
-  .book--tag {
+  .book--tag,
+  .player--summary--para {
     font-size: 14px;    
   }
 
