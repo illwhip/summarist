@@ -1,11 +1,15 @@
+
 import BookCard from "@/app/components/bookCard"
 import LoggedOutSettings from "@/app/components/loggedoutSetting"
 import { getFavoriteBooks, getFinishedBooks } from "@/app/redux/functions"
+import { useAppSelector } from "@/app/redux/hooks"
 
 
-export default async function MyLibrary({ user }) {
+
+export default async function MyLibrary() {
   const favorites = await getFavoriteBooks()
   const finished = await getFinishedBooks()
+  const user = useAppSelector((state) => state.user)
 
   return (
     <div className="mylibrary--container">

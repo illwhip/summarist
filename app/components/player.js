@@ -1,6 +1,8 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { RiForward10Fill } from "react-icons/ri"
+import { RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
 
 function formatTime(seconds) {
@@ -55,11 +57,11 @@ export default function Player({ book }) {
         </div>
 
         <div className="controls">
-          <button type="button" className="rewind--btn" onClick={rewind}>-10</button>
+          <button type="button" className="rewind--btn" onClick={rewind}><RiReplay10Line /></button>
           <button type="button" className="play--btn" onClick={togglePlay}>
             {isPlaying ? <IoPauseCircleSharp /> : <IoPlayCircleSharp />}
           </button>
-          <button type="button" className="fastforward--btn" onClick={fastForward}>+10</button>
+          <button type="button" className="fastforward--btn" onClick={fastForward}><RiForward10Fill /></button>
         </div>
 
         <div className="tracking--bar">
