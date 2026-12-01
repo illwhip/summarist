@@ -1,59 +1,79 @@
 "use client"
 
-import { useContext } from "react"
-import { IoPlayCircleSharp } from "react-icons/io5"
-import { IoPauseCircleSharp } from "react-icons/io5"
-import { PlayerContext } from "../playerContext/playercontext"
-import { useLocation } from "next/navigation"
+import { useRef, useState } from "react"
+import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
+
+function formatTime(seconds) {
+  const min = Math.floor(seconds / 60)
+  const sec = Math.floor(seconds % 60)
+  return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`
+}
 
 export default function Player({ book }) {
-  const { seekBar, seekBg, playStatus, play, pause, time, rewind, fastforward, seekBook, setTrack } = useContext(PlayerContext)
+  const audioRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
 
-  const location = useLocation()
-  const isBook = location.includes("player")
+  if(!book) return null
 
-  setTrack(`${book.audioLink}`)
- 
+  function togglePlay() {
+    if (isPlaying) {
+      audioRef.current.pause()
+    } else {
+      audioRef.current.play()
+    }
+    setIsPlaying(!isPlaying)
+  }
+
+  function rewind() {
+    audioRef.current.currentTime -= 10
+  }
+
+  function fastForward() {
+    audioRef.current.currentTime += 10
+  }
+
   return (
-    isBook ? 
-    <div className="player--container">
-      <div className="book--playing">
-        <figure className="player--img--wrapper">
-          <img src={book.imageLink} alt="Book Cover" />
-        </figure>
-        <div className="title__author">
-          <p>{book.title}</p>
-          <p>{book.author}</p>
+    <div className="player--box">
+      <audio
+        ref={audioRef}
+        src={book.audioLink}
+        onLoadedMetadata={() => setDuration(audioRef.current.duration)}
+        onTimeUpdate={() => setCurrentTime(audioRef.current.currentTime)}
+        onEnded={() => setIsPlaying(false)}
+      />
+      <div className="player--content">
+        <div className="book--playing">
+          <figure className="book--cover--wrapper">
+            <img src={book.imageLink} alt="Book Cover" className="book--cover--player"/>
+          </figure>
+          <div className="title__author">
+            <p className="player--title">{book.title}</p>
+            <p className="player--author">{book.author}</p>
+          </div>
         </div>
-      </div>
-      <div className="controls">
-        <button type="button" onClick={rewind}>
-          <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#000" stroke-width="2" d="M3.11111111,7.55555556 C4.66955145,4.26701301 8.0700311,2 12,2 C17.5228475,2 22,6.4771525 22,12 C22,17.5228475 17.5228475,22 12,22 L12,22 C6.4771525,22 2,17.5228475 2,12 M2,4 L2,8 L6,8 M9,16 L9,9 L7,9.53333333 M17,12 C17,10 15.9999999,8.5 14.5,8.5 C13.0000001,8.5 12,10 12,12 C12,14 13,15.5000001 14.5,15.5 C16,15.4999999 17,14 17,12 Z M14.5,8.5 C16.9253741,8.5 17,11 17,12 C17,13 17,15.5 14.5,15.5 C12,15.5 12,13 12,12 C12,11 12.059,8.5 14.5,8.5 Z"></path></svg>
-        </button>
 
-        {playStatus ? 
-          <button type="button" onClick={pause}>
-            <IoPauseCircleSharp />
-          </button> 
-        : 
-          <button type="button" onClick={play}>
-            <IoPlayCircleSharp />
+        <div className="controls">
+          <button type="button" className="rewind--btn" onClick={rewind}>-10</button>
+          <button type="button" className="play--btn" onClick={togglePlay}>
+            {isPlaying ? <IoPauseCircleSharp /> : <IoPlayCircleSharp />}
           </button>
-        }
-        <button type="button" onClick={fastforward}>
-          <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#000" stroke-width="2" d="M20.8888889,7.55555556 C19.3304485,4.26701301 15.9299689,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 L12,22 C17.5228475,22 22,17.5228475 22,12 M22,4 L22,8 L18,8 M9,16 L9,9 L7,9.53333333 M17,12 C17,10 15.9999999,8.5 14.5,8.5 C13.0000001,8.5 12,10 12,12 C12,14 13,15.5000001 14.5,15.5 C16,15.4999999 17,14 17,12 Z M14.5,8.5 C16.9253741,8.5 17,11 17,12 C17,13 17,15.5 14.5,15.5 C12,15.5 12,13 12,12 C12,11 12.059,8.5 14.5,8.5 Z"></path></svg>
-        </button>
-      </div>
-      <div className="tracking--bar">
-        <p>{time.currentTime.minute}:{time.currentTime.second}</p>
-        <div ref={seekBg} onClick={seekBook} className="progress--bar">
-          <hr ref={seekBar} className="book--progress" />
+          <button type="button" className="fastforward--btn" onClick={fastForward}>+10</button>
         </div>
-        <p>{time.totalTime.minute}:{time.totalTime.second}</p>
+
+        <div className="tracking--bar">
+          <p className="audio-time">{formatTime(currentTime)}</p>
+          <input
+            type="range"
+            min="0"
+            max={duration}
+            value={currentTime}
+            onChange={(e) => (audioRef.current.currentTime = e.target.value)}
+          />
+          <p className="audio-time">{formatTime(duration)}</p>
+        </div>
       </div>
-      <audio ref={audioRef} src={track.file} preload='auto'></audio>
     </div>
-    :
-    null
   )
 }

@@ -363,19 +363,44 @@ body {
 
 /* Player Component */
 
-.player--container {
+.player--box {
   width: 100vw;
   height: 80px;
   background-color: #042330;
   color: #fff;
+  z-index: 500;
+  position: fixed;
+  bottom: 0;
+  z-index: 1000;
+  padding: 0 24px;
+}
+
+.player--content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 500;
+  width: 100%;
+  max-width: 1070px;
+  margin: 0 auto;
+}
+
+.book--cover--wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+.book--cover--player {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
 }
 
 .book--playing {
   display: flex;
+  gap: 12px;
 }
 
 .title__author {
@@ -383,12 +408,39 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  color: #fff;
+  gap: 4px;
+}
+
+.player--author {
+  color: #bac8ce;
 }
 
 .controls {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 24px;
+  color: #fff;
+}
+
+.rewind--btn,
+.fastforward--btn {
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.play--btn {
+  font-size: 40px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.audio-time {
+  font-size: 14px;
+  color: #bac8ce;
+  margin: 0 8px;
 }
 
 .tracking--bar {
@@ -396,6 +448,10 @@ body {
   width: 125px;
   height: 4px;
   background-color: #bac8ce;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 8px;
 }
 
 .progress--bar {
@@ -406,8 +462,14 @@ body {
 }
 
 @media (max-width: 768px) {
-  .book--playing {
+  .player--box {
+    height: 170px;
+  }
+
+  .player--content {
     flex-direction: column;
+    padding: 16px 24px;
+    gap: 16px;
   }
 }
 

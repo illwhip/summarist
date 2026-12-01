@@ -9,15 +9,15 @@ export default async function BookPlayer({ params }) {
 
   return (
     <>
-    <div className="player--container">
-      <div className="player--title">
-        <h2 className="book--title">{book.title}</h2>
+      <div className="player--container">
+        <div className="player--title">
+          <h2 className="book--title">{book.title}</h2>
+        </div>
+        <div className="player--summary">
+          <p className="player--summary--para">{book.summary}</p>
+        </div>
       </div>
-      <div className="player--summary">
-        <p className="player--summary--para">{book.summary}</p>
-      </div>
-    </div>
-    <Player book={book}/>
+      <Player book={book}/>
     </>
   )
 }
