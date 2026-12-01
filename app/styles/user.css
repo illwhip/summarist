@@ -374,6 +374,7 @@ body {
   z-index: 1000;
   display: flex;
   justify-content: center;
+  padding: 0 24px;
 }
 
 .player--content {
@@ -445,21 +446,16 @@ body {
 }
 
 .tracking--bar {
-  cursor: pointer;
-  width: 125px;
-  height: 4px;
-  background-color: #bac8ce;
+  width: calc(100% / 3);
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  padding: 0 8px;
 }
 
-.progress--bar {
-  width: 125px;
-  height: 4px;
-  background-color: #6b757b;
-  border-radius: 50%;
+.tracking--bar input {
+  width: 100%;
+  max-width: 300px;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -475,6 +471,11 @@ body {
 
   .book--playing {
     width: auto;
+  }
+
+  .tracking--bar {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -780,7 +781,7 @@ body {
   }
 }
 
-@media (max-width: 768) {
+@media (max-width: 768px) {
   .for__you--container,
   .mylibrary--container,
   .settings--container,
