@@ -4,14 +4,18 @@ import { useContext } from "react"
 import { IoPlayCircleSharp } from "react-icons/io5"
 import { IoPauseCircleSharp } from "react-icons/io5"
 import { PlayerContext } from "../playerContext/playercontext"
-
+import { useLocation } from "next/navigation"
 
 export default function Player({ book }) {
   const { seekBar, seekBg, playStatus, play, pause, time, rewind, fastforward, seekBook, setTrack } = useContext(PlayerContext)
 
+  const location = useLocation()
+  const isBook = location.includes("player")
+
   setTrack(`${book.audioLink}`)
  
   return (
+    isBook ? 
     <div className="player--container">
       <div className="book--playing">
         <figure className="player--img--wrapper">
@@ -47,6 +51,9 @@ export default function Player({ book }) {
         </div>
         <p>{time.totalTime.minute}:{time.totalTime.second}</p>
       </div>
+      <audio ref={audioRef} src={track.file} preload='auto'></audio>
     </div>
+    :
+    null
   )
 }

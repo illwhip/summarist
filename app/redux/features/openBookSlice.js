@@ -4,12 +4,12 @@ const openBookSlice = createSlice({
  name: 'textSize',
  initialState: { bookOpen: false },
  reducers: {
-   openBook: (state) => {
-      state.bookOpen = true
-     },
-   closeBook: (state) => {
-      state.bookOpen = false
-    }
+  openBook: (state) => {
+    state.bookOpen = true
+  },
+  closeBook: (state) => {
+    state.bookOpen = false
+  }
   }
 });
 
