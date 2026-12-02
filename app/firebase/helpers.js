@@ -4,7 +4,7 @@ import { auth } from "../firebase/init"
 import { signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "firebase/auth"
 import { setUser, clearUser } from '../redux/features/logSlice'
 import { closeModal } from "../redux/features/openLoginSlice"
-import { useParams } from "next/navigation"
+import { usePathname } from "next/navigation"
 
 async function register( email, password, dispatch ) {
   try {
@@ -17,12 +17,13 @@ async function register( email, password, dispatch ) {
 }
 
 async function logIn( email, password, dispatch, router ) {
+  const pathname = usePathname()
   
   try {
     const { user } = await signInWithEmailAndPassword(auth, email, password)
     dispatch(setUser({ uid: user.uid, email: user.email }))
     dispatch(closeModal())
-    router.push("/app/forYou")
+    router.push(pathname === "/" ? "/app/forYou" : pathname);
   }
   catch(error) {
     console.log(error.message)

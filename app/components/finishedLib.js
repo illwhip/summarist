@@ -9,7 +9,6 @@ export default function FinishedLib({ finished }) {
 
 
   return (
-    user  ?  
     <div className="finished--books--container">
       <div className="finished--books">
         <h2 className="finished--books--heading">Finished</h2>
@@ -26,7 +25,5 @@ export default function FinishedLib({ finished }) {
         }        
       </div>
     </div>
-    :
-    null
   )
 }

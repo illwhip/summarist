@@ -8,7 +8,6 @@ export default function FavoritesLib({ favorites }) {
   const user = useAppSelector((state) => state.user)
 
   return (
-    user ?
     <div className="saved--books--container">
       <div className="saved--books">
         <h1 className="saved--books--heading">Saved Books</h1>
@@ -25,7 +24,5 @@ export default function FavoritesLib({ favorites }) {
         }        
       </div>
     </div>
-    :
-    null
   )
 }
