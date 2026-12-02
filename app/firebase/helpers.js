@@ -4,7 +4,6 @@ import { auth } from "../firebase/init"
 import { signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "firebase/auth"
 import { setUser, clearUser } from '../redux/features/logSlice'
 import { closeModal } from "../redux/features/openLoginSlice"
-import { usePathname } from "next/navigation"
 
 async function register( email, password, dispatch ) {
   try {
@@ -16,8 +15,8 @@ async function register( email, password, dispatch ) {
   }
 }
 
-async function logIn( email, password, dispatch, router ) {
-  const pathname = usePathname()
+async function logIn( email, password, dispatch, router, pathname ) {
+  
   
   try {
     const { user } = await signInWithEmailAndPassword(auth, email, password)

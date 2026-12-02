@@ -7,12 +7,13 @@ import { logIn, googleLogin } from '../firebase/helpers'
 import { useAppDispatch } from '../redux/hooks'
 import { closeModal, resetModal, registerModal } from '../redux/features/openLoginSlice'
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 
 
 export default function LoginModal() { 
   const dispatch = useAppDispatch()
   const router = useRouter()
+  const pathname = usePathname()
   
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -47,7 +48,7 @@ export default function LoginModal() {
             className="login--info" 
             onSubmit={(e) => {
               e.preventDefault()
-              logIn(email, password, dispatch, router)
+              logIn(email, password, dispatch, router, pathname)
             }}>
             <input
               className="login--input"
