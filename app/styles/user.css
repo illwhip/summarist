@@ -145,14 +145,11 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  height: 100vh;
   z-index: 1;
   transition: all .3s;
 }
 
-.book--player--open {
-  height: calc(100vh - 80px);
-}
+
 
 .logo--img--wrapper {
   padding: 8px;
@@ -165,6 +162,10 @@ body {
   height: calc(100vh - 60px);
   padding-bottom: 20px;
   overflow-y: auto;
+}
+
+.sidebar--bookplayer {
+  height: calc(100vh - 140px);
 }
 
 .active--tab {
@@ -220,6 +221,32 @@ body {
   font-size: 18px;
 }
 
+.text--size--wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #032b41;
+  margin-left: auto;
+  margin-right: 16px;
+}
+
+.size-1 {
+  font-size: 20px;
+}
+
+.size-2 {
+  font-size: 24px;
+}
+
+.size-3 {
+  font-size: 28px;
+}
+
+.size-4 {
+  font-size: 32px;
+}
+
 .sidebar--log--btn {
   display: flex;
   justify-content: center;
@@ -235,13 +262,6 @@ body {
     transform: translateX(-100%);
   }
 
-  .book--player--open {
-  height: calc(100vh - 170px);
-}
-
-  .sidebar--open {
-    transform: translateX(0%);
-  }
 }
 
 
