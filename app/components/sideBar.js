@@ -10,7 +10,7 @@ import { logOut } from '../firebase/helpers'
 import { useAppDispatch, useAppSelector } from "../redux/hooks"
 import { openModal } from "../redux/features/openLoginSlice"
 import { RiFontSize } from "react-icons/ri"
-import Link from "next/link"
+import Link, { useParams } from "next/navigation"
 import Image from "next/image"
 import logo from "/public/logo.png"
 import classNames from "classnames"
@@ -22,12 +22,12 @@ export default function SideBar() {
   const bookOpen = useAppSelector((state) => state.textSize.bookOpen)
   const user = useAppSelector((state) => state.user)
   const pathname = usePathname()
-
+  const { id } = useParams()
   
   
   return (
     <div className="sidebar--open">
-      <div className="sidebar">
+      <div className={classNames("sidebar", {"book--player--open": pathname === `/app/bookPlayer/${id}`})}>
         <figure className="logo--img--wrapper">
           <Image className="logo--img" src={logo} alt="Summarist Icon" />
         </figure>
@@ -77,7 +77,7 @@ export default function SideBar() {
                 </span>
               </div>
             </div>
-            {bookOpen ? 
+            {pathname === `/app/bookPlayer/${id}` ? 
               <div className="link--line">
                 <button className="text-size size-1">
                   <RiFontSize />
