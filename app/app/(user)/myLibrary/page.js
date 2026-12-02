@@ -16,7 +16,7 @@ export default async function MyLibrary() {
       <FavoritesLib favorites={favorites} />
       <FinishedLib finished={finished} />
       {favorites === null && finished === null ?
-      <LoggedOutSettings page="page"/>
+      <LoggedOutSettings page="Library"/>
       :
       null}
     </div>

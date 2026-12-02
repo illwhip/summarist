@@ -11,7 +11,7 @@ export default function LoggedOutSettings({ page }) {
       <figure className="logged--out--img--wrapper">
         <Image className="logged--out--img" src={login} alt="login" />
       </figure>
-      <h2 className="logged--out--text">Log in to your account to see your {page === "settings" ? "details" : "library" }.</h2>
+      <h2 className="logged--out--text">Log in to your account to see your {page}.</h2>
       <LoginButton />
     </div>
   )
