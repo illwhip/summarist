@@ -13,11 +13,38 @@ import { RiFontSize } from "react-icons/ri"
 import Link from "next/link"
 import Image from "next/image"
 import logo from "/public/logo.png"
+import classNames from "classnames"
+import { useState } from "react"
+import { usePathname } from "next/navigation"
+
 
 export default function SideBar() {
   const dispatch = useAppDispatch()
   const bookOpen = useAppSelector((state) => state.textSize.bookOpen)
   const user = useAppSelector((state) => state.user)
+  const [activeForYou, setActiveForYou] = useState(true)
+  const [activeMyLibrary, setActiveMyLibrary] = useState(false)
+  const [activeSettings, setActiveSettings] = useState(false)
+
+  function activeTab() {
+    const pathname = usePathname()
+    if(pathname === "/app/forYou") { 
+      setActiveForYou(true)
+      setActiveMyLibrary(false)
+      setActiveSettings(false)
+    }
+    if(pathname === "/app/myLibrary") {
+      setActiveForYou(false)
+      setActiveMyLibrary(true)
+      setActiveSettings(false)
+    }
+    if(pathname === "/app/settings") {
+      setActiveForYou(false)
+      setActiveMyLibrary(false)
+      setActiveSettings(true)
+    }
+   
+  }
   
   return (
     <div className="sidebar--open">
@@ -28,8 +55,8 @@ export default function SideBar() {
         <div className="sidebar--wrapper">
           <div className="sidebar--top">
             <div className="link--line active">
-              <div className="active--tab"></div>
-              <Link className="sidebar--link" href="/app/forYou">
+              <div className={classNames("active--tab", {"active--tab--on": activeForYou})}></div>
+              <Link className="sidebar--link" href="/app/forYou" onClick={() => activeTab()}>
                 <div className="sidebar--link--icon--wrapper">
                   <PiHouseLineLight />
                 </div>
@@ -39,8 +66,8 @@ export default function SideBar() {
               </Link>
             </div>
             <div className="link--line active">
-              <div className="active--tab"></div>
-              <Link className="sidebar--link" href="/app/myLibrary">
+              <div className={classNames("active--tab", {"active--tab--on": activeMyLibrary})}></div>
+              <Link className="sidebar--link" href="/app/myLibrary" onClick={() => activeTab()}>
                 <div className="sidebar--link--icon--wrapper">
                 <BsBookmark />
                 </div>
@@ -92,8 +119,8 @@ export default function SideBar() {
           </div>      
           <div className="sidebar__bottom">
             <div className="link--line active">
-              <div className="active--tab"></div>
-              <Link className="sidebar--link" href="/app/settings">
+              <div className={classNames("active--tab", {"active--tab--on": activeSettings})}></div>
+              <Link className="sidebar--link" href="/app/settings" onClick={() => activeTab()}>
                 <div className="sidebar--link--icon--wrapper">
                   <CiSettings />
                 </div> 
