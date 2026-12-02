@@ -19,15 +19,13 @@ import { usePathname } from "next/navigation"
 
 export default function SideBar() {
   const dispatch = useAppDispatch()
-  const bookOpen = useAppSelector((state) => state.textSize.bookOpen)
   const user = useAppSelector((state) => state.user)
   const pathname = usePathname()
   const { id } = useParams()
-  
-  
+
   return (
     <div className="sidebar--open">
-      <div className={classNames("sidebar", {"book--player--open": pathname === `/app/bookPlayer/${id}`})}>
+      <div className={classNames("sidebar", {"book--player--open": pathname ===`/app/bookPlayer/${id}`})}>
         <figure className="logo--img--wrapper">
           <Image className="logo--img" src={logo} alt="Summarist Icon" />
         </figure>
@@ -98,7 +96,7 @@ export default function SideBar() {
           </div>      
           <div className="sidebar__bottom">
             <div className="link--line active">
-              <div className={classNames("active--tab", {"active--tab--on": pathname === "/app/settings"})}></div>
+              <div className={classNames("active--tab", {"active--tab--on": pathname === "/app/forYou"})}></div>
               <Link className="sidebar--link" href="/app/settings">
                 <div className="sidebar--link--icon--wrapper">
                   <CiSettings />
