@@ -26,7 +26,7 @@ export default function LoginModal() {
           <h2>Log in to Summarist</h2>
           <button 
             className="btn guest-login"
-            onClick={() => logIn("guest@gmail.com", "guest123", dispatch, router)}
+            onClick={() => logIn("guest@gmail.com", "guest123", dispatch, router, pathname )}
           >
             <BsPersonFill className="guest-icon"/>
             Login as a Guest

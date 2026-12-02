@@ -7,10 +7,11 @@ import { FaPlayCircle } from "react-icons/fa"
 
 
 export default async function ForYou() {
-  const selected = await getSelectedBook()
-  const recommended = await getRecommendedBooks()
-  const suggested = await getSuggestedBooks()
-
+  const [ selected, recommended, suggested ] = await Promise.all([
+    getSelectedBook(),
+    getRecommendedBooks(),
+    getSuggestedBooks()
+  ])
 
   return(
     <div className="for__you--container">
