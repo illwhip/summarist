@@ -5,9 +5,13 @@ import { getSearchBooks } from "../redux/functions"
 import { IoSearch } from "react-icons/io5"
 import Image from "next/image"
 import logo from "/public/logo.png"
+import { useAppDispatch } from "../redux/hooks"
+import { openMenu } from "../redux/features/burgerMenuSlice"
+
 
 export default function SearchBar() {
   const [bookSearch, setBookSearch] = useState("")
+  const dispatch = useAppDispatch()
   
   return (
     <>
@@ -31,7 +35,12 @@ export default function SearchBar() {
                   <IoSearch />
               </button>          
             </form> 
-            <div className="burger--menu">☰</div>          
+            <div 
+              className="burger--menu"
+              onClick={() => dispatch(openMenu())}
+            >
+              ☰
+            </div>          
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
   height: 100%;
   top: 0;
   left: 0;
-  background-color: rgba(0, 0, 0, .75);
+  background-color: #000000bf;
   position: fixed;
   z-index: 2000;
 }
@@ -21,7 +21,7 @@
   border-radius: 8px;
   overflow: hidden;
   min-width: 400px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 10px #00000033;
 }
 
 .login--content {
