@@ -1,14 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit'
 import logReducer from './features/logSlice'
 import openLoginReducer from './features/openLoginSlice'
-import activeTabReducer from './features/activeTabSlice';
+import textSizeReducer from './features/textSizeSlice'
 
 export const makeStore = () => {
  return configureStore({
    reducer: {
     user: logReducer,
     modal: openLoginReducer,    
-    acitveLight: activeTabReducer
+    textSize: textSizeReducer,
    },
    
     //  middleware: (getDefaultMiddleware) => 

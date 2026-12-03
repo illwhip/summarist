@@ -15,6 +15,7 @@ import Link from "next/link"
 import Image from "next/image"
 import logo from "/public/logo.png"
 import classNames from "classnames"
+import { sizeOne, sizeTwo, sizeThree, sizeFour } from "../redux/features/textSizeSlice"
 
 
 export default function SideBar() {
@@ -76,16 +77,16 @@ export default function SideBar() {
           </div>
           {isBookPlayer ? 
             <div className="link--line text--size--wrapper">
-              <button className="text-size size-1" type="button" onClick={() => textSizeHandler(size-1)}>
+              <button className="text-size size-1" type="button" onClick={() => dispatch(sizeOne())}>
                 <RiFontSize />
               </button>
-              <button className="text-size size-2" type="button" onClick={() => textSizeHandler(size-2)}>
+              <button className="text-size size-2" type="button" onClick={() => dispatch(sizeTwo())}>
                 <RiFontSize />
               </button>
-              <button className="text-size size-3" type="button" onClick={() => textSizeHandler(size-3)}>
+              <button className="text-size size-3" type="button" onClick={() => dispatch(sizeThree())}>
                 <RiFontSize />
               </button>
-              <button className="text-size size-4" type="button" onClick={() => textSizeHandler(size-4)}>
+              <button className="text-size size-4" type="button" onClick={() => dispatch(sizeFour())}>
                 <RiFontSize />
               </button>
             </div>
@@ -95,7 +96,7 @@ export default function SideBar() {
         </div>      
         <div className="sidebar__bottom">
           <div className="link--line active">
-            <div className={classNames("active--tab", {"active--tab--on": pathname === "/app/forYou"})}></div>
+            <div className={classNames("active--tab", {"active--tab--on": pathname === "/app/settings"})}></div>
             <Link className="sidebar--link" href="/app/settings">
               <div className="sidebar--link--icon--wrapper">
                 <CiSettings />
