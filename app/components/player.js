@@ -42,12 +42,12 @@ export default function Player({ book }) {
     });
 
     if (!response.ok) {
-      console.error("Could not add favorite");
+      console.error("Could not mark finished");
       return;
     }
   }
   
-  if(current === duration) {
+  if(currentTime === duration) {
     const id = book.id
     handleMarkFinished(id)
   }
