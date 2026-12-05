@@ -5,7 +5,7 @@ import { BsBookmark, BsBookmarkFill } from "react-icons/bs"
 
 
 export default function FavoriteBtn({ book }) {
-  const [isFavorite, setIsFavorite] = useState(Boolean(book.favortie))
+  const [isFavorite, setIsFavorite] = useState(Boolean(book.favorite))
 
   async function handleAddFavorite() {
     const response = await fetch(`/api/library/${book.id}`, {
@@ -22,7 +22,7 @@ export default function FavoriteBtn({ book }) {
 
   async function handleRemoveFavorite() {
     const response = await fetch(`/api/library/${book.id}`, {
-      method: "PATCH",
+      method: "DELETE",
     });
 
     if (!response.ok) {
@@ -37,7 +37,7 @@ export default function FavoriteBtn({ book }) {
     <button
       type="button"
       className="add--library"
-      onClick={() => handleAddFavorite}
+      onClick={isFavorite ? handleRemoveFavorite : handleAddFavorite}
     >
       {isFavorite ? <BsBookmarkFill /> : <BsBookmark />}
       {isFavorite ? " Added to My Library" : " Add title to My Library"}

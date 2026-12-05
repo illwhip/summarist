@@ -13,9 +13,11 @@ export async function PATCH(request, { params }) {
 
 export async function DELETE(request, { params }) {
   const { id } = await params;
-    const deleted = await removeFavorite(id);
-    if(!deleted) {
-      return Response.json({ error: "Book not found." }, { status: 404 });
-    }
-    return Response.json({ success: true })
+  const deleted = await removeFavorite(id);
+
+  if(!deleted) {
+    return Response.json({ error: "Book not found." }, { status: 404 });
+  }
+
+  return Response.json({ success: true })
 }
