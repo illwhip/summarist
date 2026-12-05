@@ -1,11 +1,9 @@
 "use client"
 
-import { useAppSelector } from "../redux/hooks"
 import BookCard from "./bookCard"
 
 
 export default function FavoritesLib({ favorites }) {
-  const user = useAppSelector((state) => state.user)
 
   return (
     <div className="saved--books--container">

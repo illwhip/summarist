@@ -36,6 +36,11 @@ export default function Player({ book }) {
     audioRef.current.currentTime += 10
   }
 
+  if(current === duration) {
+    const id = book.id
+    updateLibrary(id)
+  }
+
   return (
     <div className="player--box">
       <audio

@@ -1,12 +1,9 @@
 "use client"
 
-import { useAppSelector } from "../redux/hooks"
 import BookCard from "./bookCard"
 
 
 export default function FinishedLib({ finished }) {
-  const user = useAppSelector((state) => state.user)
-
 
   return (
     <div className="finished--books--container">

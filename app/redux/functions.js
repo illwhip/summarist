@@ -17,40 +17,23 @@ export async function getSuggestedBooks() {
   return data
 }
 
-export async function getFavoriteBooks() {
-  const { data } = await axios.get("https://us-central1-summaristt.cloudfunctions.net/getBooks?status=suggested")
-  return data
-}
-
-export async function getFinishedBooks() {
-  const { data } = await axios.get("https://us-central1-summaristt.cloudfunctions.net/getBooks?status=suggested")
-  return data
-}
-
 export async function getSearchBooks() {
-  const { data } = await axios.get("https://us-central1-summaristt.cloudfunctions.net/getBooks?status=suggested")
-  return data
+  
+  return 
+}
+
+export async function createLibrary(){
+  const [ selected, recommended, suggested ] = await Promise.all([
+    getSelectedBook(),
+    getRecommendedBooks(),
+    getSuggestedBooks()
+  ])
+  const library = [...selected, ...recommended, ...suggested]
+  return library
 }
 
 export async function findBook(id) {
-  const selected = await getSelectedBook()
-  const recommended = await getRecommendedBooks()
-  const suggested = await getSuggestedBooks()
-  const library = [...selected, ...recommended, ...suggested]
+  const library = await createLibrary()
   return library.find((book) => book.id === id)
 }
 
-export async function addFavorite() {
-
-  return 
-}
-
-export async function markedFinished() {
-
-  return 
-}
-
-export async function updateLibrary() {
-
-  return
-}

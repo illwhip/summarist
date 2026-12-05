@@ -1,15 +1,15 @@
-import { updateLibrary } from "@/app/redux/functions"
-
+import { updateLibary } from "@/app/redux/books"
+import { createLibrary } from "@/app/redux/functions"
 
 export async function GET() {
-  const library = await getExpenses()
-  return Response.json(expenses)
+  const library = await createLibrary()
+  return Response.json(library)
 }
 
 export async function POST(request) {
   const data = await request.json()
 
-  const library = await updateLibrary(data)
-  return Response.json(expense, { status: 201 })
+  const book = await updateLibary(data)
+  return Response.json(book, { status: 201 })
 }
 

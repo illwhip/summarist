@@ -16,7 +16,7 @@
     "tags": ["Personal Success", "Tricks of the trade", "Hero mentality"],
     "bookDescription": "Made up book to fill space",
     "authorDescription": "Wicked smart dude",
-    "finished": true,
-    "favorited": true
+    "favorite": true,
+    "finished": true
   }
 ]
