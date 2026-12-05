@@ -4,8 +4,8 @@ import { useState } from "react"
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs"
 
 
-export default function FavoriteBtn({ book }) {
-  const [isFavorite, setIsFavorite] = useState(Boolean(book.favorite))
+export default function FavoriteBtn({ book, initialFavorite }) {
+  const [isFavorite, setIsFavorite] = useState(initialFavorite)
 
   async function handleAddFavorite() {
     const response = await fetch(`/api/library/${book.id}`, {

@@ -7,11 +7,18 @@ import { findBook } from "@/app/redux/functions"
 import ReadButton from "@/app/components/readButton"
 import ListenButton from "@/app/components/listenButton"
 import FavoriteBtn from "@/app/components/favoriteBtn"
+import { getFavoriteBooks } from "@/app/redux/books"
+
+export const dynamic = "force-dynamic"
 
 export default async function Book({ params }) {
   const { id } = await params
-  const book = await findBook(id)
+  const [book, favorites] = await Promise.all([
+    findBook(id),
+    getFavoriteBooks(),
+  ])
   var tags = book.tags
+  const initialFavorite = favorites.some((favorite) => favorite.id === book.id)
 
   return (
     <div className="book--page">
@@ -42,7 +49,7 @@ export default async function Book({ params }) {
             <ReadButton id={book.id} />
             <ListenButton id={book.id}/>                      
           </div>
-          <FavoriteBtn book={book}/>
+          <FavoriteBtn book={book} initialFavorite={initialFavorite}/>
         </div>
         <div className="book__cover--wrapper">
           <img src={book.imageLink} alt="Book cover" />
