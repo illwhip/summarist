@@ -1,13 +1,14 @@
-import { removeFavorite, updateLibrary } from "@/app/redux/books";
-
+import { addFavorite, removeFavorite } from "@/app/redux/books";
 
 export async function PATCH(request, { params }) {
   const { id } = await params;
-  const data = await request.json()
+  const book = await addFavorite(id);
 
-  const userLibrary = await updateLibrary()
-  
-  return Response.json(userLibrary)
+  if (!book) {
+    return Response.json({ error: "Book not found" }, { status: 404 });
+  }
+
+  return Response.json(book);
 }
 
 export async function DELETE(request, { params }) {

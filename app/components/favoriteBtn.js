@@ -1,27 +1,46 @@
 "use client"
 
-import { BsBookmark } from "react-icons/bs"
-import { BsBookmarkFill } from "react-icons/bs"
+import { useState } from "react"
+import { BsBookmark, BsBookmarkFill } from "react-icons/bs"
 
 
 export default function FavoriteBtn({ book }) {
+  const [isFavorite, setIsFavorite] = useState(Boolean(book.favortie))
+
+  async function handleAddFavorite() {
+    const response = await fetch(`/api/library/${book.id}`, {
+      method: "PATCH",
+    });
+
+    if (!response.ok) {
+      console.error("Could not add favorite");
+      return;
+    }
+
+    setIsFavorite(true);
+  }
+
+  async function handleRemoveFavorite() {
+    const response = await fetch(`/api/library/${book.id}`, {
+      method: "PATCH",
+    });
+
+    if (!response.ok) {
+      console.error("Could not remove favorite");
+      return;
+    }
+
+    setIsFavorite(false);
+  }
 
   return (
-    !book.favorite || false ? 
-    <button 
+    <button
       type="button"
       className="add--library"
-      onClick={() => addFavorite()}
-    > 
-        <BsBookmark /> Add title to My Library
+      onClick={isFavorite ? handleRemoveFavorite : handleAddFavorite}
+    >
+      {isFavorite ? <BsBookmarkFill /> : <BsBookmark />}
+      {isFavorite ? " Added to My Library" : " Add title to My Library"}
     </button>
-    :
-    <button 
-      type="button"
-      className="add--library"
-      onClick={() => removeFavorite()} 
-    > 
-        <BsBookmarkFill /> Add title to My Library
-    </button>    
-  )          
+  );
 }

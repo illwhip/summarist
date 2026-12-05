@@ -4,7 +4,6 @@ import { useRef, useState } from "react"
 import { RiForward10Fill } from "react-icons/ri"
 import { RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
-import { findBook } from "../redux/functions"
 
 function formatTime(seconds) {
   const min = Math.floor(seconds / 60)
@@ -37,16 +36,20 @@ export default function Player({ book }) {
     audioRef.current.currentTime += 10
   }
 
-  async function markFinished() {
-    const finBook = findBook()
-    const finMark = { finished: true }
-    const book = [...finBook, finMark]   
-    await updateLibrary(book)
-  }
+  async function handleMarkFinished() {
+    const response = await fetch(`/api/library/${book.id}`, {
+      method: "PATCH",
+    });
 
+    if (!response.ok) {
+      console.error("Could not add favorite");
+      return;
+    }
+  }
+  
   if(current === duration) {
     const id = book.id
-    markFinished(id)
+    handleMarkFinished(id)
   }
 
   return (
