@@ -36,7 +36,7 @@ export default function Player({ book }) {
   }
 
   async function handleMarkFinished() {
-    const response = await fetch(`/api/library/${book.id}`, {
+    const response = await fetch(`/api/finished/${book.id}`, {
       method: "PATCH",
     });
 
