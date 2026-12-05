@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { RiForward10Fill } from "react-icons/ri"
 import { RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
+import { markFinished } from "../redux/books"
 
 function formatTime(seconds) {
   const min = Math.floor(seconds / 60)
@@ -38,7 +39,7 @@ export default function Player({ book }) {
 
   if(current === duration) {
     const id = book.id
-    updateLibrary(id)
+    markFinished(id)
   }
 
   return (
