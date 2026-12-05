@@ -37,7 +37,7 @@ export default function FavoriteBtn({ book }) {
     <button
       type="button"
       className="add--library"
-      onClick={isFavorite ? handleRemoveFavorite : handleAddFavorite}
+      onClick={() => handleAddFavorite}
     >
       {isFavorite ? <BsBookmarkFill /> : <BsBookmark />}
       {isFavorite ? " Added to My Library" : " Add title to My Library"}
