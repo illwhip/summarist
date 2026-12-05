@@ -42,7 +42,7 @@ export default async function Book({ params }) {
             <ReadButton id={book.id} />
             <ListenButton id={book.id}/>                      
           </div>
-          <FavoriteBtn />
+          <FavoriteBtn book={book}/>
         </div>
         <div className="book__cover--wrapper">
           <img src={book.imageLink} alt="Book cover" />
@@ -65,3 +65,4 @@ export default async function Book({ params }) {
     </div>
   )
 }
+

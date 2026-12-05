@@ -3,19 +3,17 @@ import { readFile, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { findBook } from "./functions"
 
-const libraryFile = path.join(process.cwd(), "data", "library.json")
+const libraryFile = path.join(process.cwd(), "app", "data", "library.json")
 
 
 export async function getFavoriteBooks() {
-  const { data } = await readFile(libraryFile, "utf8")
-  const favLib = data.filter(book => book.favorite === true)
-  return JSON.parse(favLib)
+  const data = JSON.parse(await readFile(libraryFile, "utf8"))
+  return data.filter((book) => book.favorite === true)  
 }
 
 export async function getFinishedBooks() {
-  const { data } = await readFile(libraryFile, "utf8")
-  const finLib = data.filter(book => book.finished === true)
-  return JSON.parse(finLib)
+  const data = JSON.parse(await readFile(libraryFile, "utf8"))
+  return data.filter((book) => book.finished === true)  
 }
 
 export async function saveBook(favLib) {

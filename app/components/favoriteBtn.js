@@ -1,18 +1,17 @@
 "use client"
 
-import { useState } from "react"
 import { BsBookmark } from "react-icons/bs"
 import { BsBookmarkFill } from "react-icons/bs"
 
-export default function FavoriteBtn() {
-  const [isFavorite, setIsFavorite] = useState(false)
+
+export default function FavoriteBtn({ book }) {
 
   return (
-    !isFavorite ? 
+    !book.favorite || false ? 
     <button 
       type="button"
       className="add--library"
-      onClick={() => setIsFavorite(true)}
+      onClick={() => addFavorite()}
     > 
         <BsBookmark /> Add title to My Library
     </button>
@@ -20,7 +19,7 @@ export default function FavoriteBtn() {
     <button 
       type="button"
       className="add--library"
-      onClick={() => setIsFavorite(false)} 
+      onClick={() => removeFavorite()} 
     > 
         <BsBookmarkFill /> Add title to My Library
     </button>    
