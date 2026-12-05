@@ -1,8 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { RiForward10Fill } from "react-icons/ri"
-import { RiReplay10Line } from "react-icons/ri"
+import { RiForward10Fill, RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
 
 function formatTime(seconds) {
