@@ -51,7 +51,7 @@ export default function SearchBar() {
                   <IoSearch />
               </button>          
             </form>
-            {query === "" ?
+            {bookSearch === "" ?
             null
             :
             <div className="search--results">
