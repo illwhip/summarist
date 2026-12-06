@@ -537,6 +537,57 @@ body {
   }
 }
 
+/* searchItem Component */
+
+.search--item {
+  position: fixed;
+  top: 80px;
+  right: 0;
+}
+
+.search--item--container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f1f6f4;
+}
+
+.search--item--container:hover {
+  background-color: #6b757b;
+}
+
+.search--item--img--wrapper {
+  width: 70px;
+  height: 70px;
+  margin-right: 8px;
+}
+
+.search--item--img--wrapper img {
+  width: 100%;
+  height: auto;
+}
+
+.search--item--info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.search--item--title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #032b41;
+}
+
+.search--item--author,
+.search--item--duration {
+  font-size: 12px;
+  font-weight: 200;
+  color: #6b757b;
+}
+
+
 
 /* Pages: forYou, myLibrary, settings */
 

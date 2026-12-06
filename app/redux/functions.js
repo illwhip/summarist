@@ -17,11 +17,6 @@ export async function getSuggestedBooks() {
   return data
 }
 
-export async function getSearchBooks() {
-  
-  return 
-}
-
 export async function createLibrary(){
   const [ selected, recommended, suggested ] = await Promise.all([
     getSelectedBook(),

@@ -1,17 +1,34 @@
 "use client"
 
-import { useState } from "react"
-import { getSearchBooks } from "../redux/functions"
+import { useEffect, useState } from "react"
 import { IoSearch } from "react-icons/io5"
 import Image from "next/image"
 import logo from "/public/logo.png"
 import { useAppDispatch } from "../redux/hooks"
 import { openMenu } from "../redux/features/burgerMenuSlice"
+import { createLibrary } from "../redux/functions"
+import SearchItem from "./searchItem"
 
 
 export default function SearchBar() {
-  const [bookSearch, setBookSearch] = useState("")
   const dispatch = useAppDispatch()
+  const [loading, setLoading] = useState(false)
+  const [bookSearch, setBookSearch] = useState("")
+  
+  async function getSearchBooks() {
+    setLoading(true)
+    const library = await createLibrary()
+    const results = parse(library).filter(book => book.toLowerCase().includes(bookSearch.toLowerCase()))
+    setLoading(false)   
+    return results
+  }
+
+  useEffect(() => {
+    if(bookSearch === "") return undefined
+    else {
+      getSearchBooks()
+    }    
+  }, [bookSearch])
   
   return (
     <>
@@ -21,7 +38,7 @@ export default function SearchBar() {
             <Image className="logo--img search--bar--logo" src={logo} alt="Summarist Icon" />
           </figure>
           <div className="search--bar--wrapper">
-            <form className="search--form" onSubmit={getSearchBooks}>
+            <form className="search--form">
               <input
                 id="userInput"
                 type="text"
@@ -34,7 +51,19 @@ export default function SearchBar() {
                 type="submit">
                   <IoSearch />
               </button>          
-            </form> 
+            </form>
+            {bookSearch === "" ?
+            null
+            :
+            <div className="search--results">
+              results === undefined ?
+              <div>
+                <p>No books make the search, try something else</p>
+              </div>
+              :
+              {results.map((book) => <SearchItem loading={loading} book={book}/>)}              
+            </div>
+            }  
             <div 
               className="burger--menu"
               onClick={() => dispatch(openMenu())}

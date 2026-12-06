@@ -94,3 +94,5 @@ export default function Player({ book }) {
     </div>
   )
 }
+
+export { formatTime }
