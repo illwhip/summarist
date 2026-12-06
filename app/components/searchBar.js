@@ -56,7 +56,7 @@ export default function SearchBar() {
             null
             :
             <div className="search--results">
-              {results == [] ?
+              {results.length === 0 ?
               <div className="search--item--empty">
                 <p>No books meet the search, try something else</p>
               </div>
