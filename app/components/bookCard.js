@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LuClock3 } from "react-icons/lu"
 import { FaRegStar } from "react-icons/fa"
 import Skeleton from "./skeleton";
+import { AudioDuration } from "./audioDuration";
 
 export default function BookCard({ book }){
 
@@ -17,7 +18,7 @@ export default function BookCard({ book }){
           <p className="book--card--author">{book.author}</p>
           <p className="book--card--subtitle">{book.subTitle}</p>
           <div className="book--card--stats">
-            <span className="card--clock"><LuClock3 /> {book.tag}</span>
+            <span className="card--clock"><LuClock3 /> <AudioDuration audioLink={book.audioLink} format={"digital"} /></span>
             <span className="card--star"><FaRegStar /> {book.averageRating}</span>
           </div>
         </div>

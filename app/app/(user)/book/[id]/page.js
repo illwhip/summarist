@@ -67,7 +67,6 @@ export default async function Book({ params }) {
         <p className="added--description">{book.bookDescription}</p>
         <h2>About the author</h2>
         <p className="added--description">{book.authorDescription}</p>
-        {console.log(book)}
       </div>
     </div>
   )

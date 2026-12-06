@@ -1,4 +1,5 @@
 
+import { AudioDuration } from "@/app/components/audioDuration"
 import BookCard from "@/app/components/bookCard"
 import { getRecommendedBooks, getSelectedBook, getSuggestedBooks } from "@/app/redux/functions"
 import Link from "next/link"
@@ -12,6 +13,18 @@ export default async function ForYou() {
     getRecommendedBooks(),
     getSuggestedBooks()
   ])
+
+
+  function parseTime() {
+    const time = "03:28"
+
+    const parts = time.split(":");
+    if (parts.length !== 2) return null; 
+    const minutes = Number(parts[0]) + "mins";
+    const seconds = Number(parts[1]) + "secs";
+    if (isNaN(minutes) || isNaN(seconds)) return null; 
+    return {minutes, seconds};
+  }
 
   return(
     <div className="for__you--container">
@@ -30,7 +43,7 @@ export default async function ForYou() {
                   <div className="selected--book--play">
                     <FaPlayCircle />
                   </div>
-                  <p className="selected--book--time">{book.tag}mins {book.tag} secs</p>
+                  <p className="selected--book--time"><AudioDuration audioLink={book.audioLink} format={"block"} /></p>
                 </div>
               </div>
             </div>

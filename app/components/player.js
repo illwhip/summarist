@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { RiForward10Fill, RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
 
-function formatTime(seconds) {
+export function formatTime(seconds) {
   const min = Math.floor(seconds / 60)
   const sec = Math.floor(seconds % 60)
   return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`
@@ -95,4 +95,3 @@ export default function Player({ book }) {
   )
 }
 
-export { formatTime }
