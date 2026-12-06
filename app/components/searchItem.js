@@ -13,18 +13,18 @@ export default function SearchItem({ loading, book }) {
       {loading ?
       <Skeleton width="100%" height="50px" borderRadius="4px" />
       :     
-      <div className="search--item--container">
-        <Link href={`/app/book/${id}`}>
+      <Link href={`/app/book/${book.id}`}>
+        <div className="search--item--container">
           <figure className="search--item--img--wrapper">
             <img src={book.imageLink} alt="" />
           </figure>
           <div className="search--item--info">
             <h5 className="search--item--title">{book.title}</h5>
             <p className="search--item--author">{book.author}</p>
-            <span classnName="search--item--duration"><LuClock3 />  {formatTime(`${audioRef.book.audioLink.duration}`)}</span>
+            <span className="search--item--duration"><LuClock3 />  {formatTime(`${audioRef.audioLink}`)}</span>
           </div>
-        </Link>
-      </div>}
+        </div>
+      </Link>}
     </div>
   )
 }

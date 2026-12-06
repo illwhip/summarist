@@ -14,12 +14,13 @@ export default function SearchBar() {
   const dispatch = useAppDispatch()
   const [loading, setLoading] = useState(false)
   const [bookSearch, setBookSearch] = useState("")
+  const [results, setResults] = useState([])
  
 
   async function getSearchBooks() {
     setLoading(true)    
     const library = await createLibrary()
-    const results = library.filter(book => parse(book).toLowerCase().includes(bookSearch.toLowerCase()))
+    setResults(library.filter(book => book.title.toLowerCase().includes(bookSearch.toLowerCase()) || book.author.toLowerCase().includes(bookSearch.toLowerCase())))
     setLoading(false) 
     return results
   }
@@ -55,12 +56,12 @@ export default function SearchBar() {
             null
             :
             <div className="search--results">
-              results === undefined ?
-              <div>
-                <p>No books make the search, try something else</p>
+              {results == [] ?
+              <div className="search--item--empty">
+                <p>No books meet the search, try something else</p>
               </div>
               :
-              {results.map((book) => <SearchItem loading={loading} book={book}/>)}              
+              results.map((book) => <SearchItem loading={loading} book={book} key={book.id}/>)}              
             </div>
             }  
             <div 
