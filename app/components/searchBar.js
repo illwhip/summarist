@@ -18,7 +18,7 @@ export default function SearchBar() {
   async function getSearchBooks() {
     setLoading(true)
     const library = await createLibrary()
-    const results = parse(library).filter(book => book.toLowerCase().includes(bookSearch.toLowerCase()))
+    const results = library.filter(book => parse(book).toLowerCase().includes(bookSearch.toLowerCase()))
     setLoading(false)   
     return results
   }
