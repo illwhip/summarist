@@ -540,9 +540,9 @@ body {
 
 .search--results {
   position: fixed;
-  top: 80px;
+  top: 100px;
   right: 0;
-  width: 400px;
+  width: 500px;
   max-height: calc(100vh - 80px);
   overflow-y: auto;
   z-index: 2000;
@@ -577,7 +577,7 @@ body {
   display: flex;
   align-items: center;
   background-color: #fff;
-  width: 400px;
+  width: 500px;
   height: auto;
   padding: 16px 24px;
   border: 1px solid #e1e7ea;
@@ -760,6 +760,7 @@ body {
   font-size: 14px;
   font-weight: 500;
   color: #032b41;
+  margin-left: 6px;
 }
 
 .recommended--row,
