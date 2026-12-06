@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { IoSearch } from "react-icons/io5"
 import Image from "next/image"
 import logo from "/public/logo.png"
@@ -8,22 +8,28 @@ import { useAppDispatch } from "../redux/hooks"
 import { openMenu } from "../redux/features/burgerMenuSlice"
 import SearchItem from "./searchItem"
 import { useSearchParams } from 'next/navigation';
+import { createLibrary } from "../redux/functions"
 
 
 export default function SearchBar() {
   const dispatch = useAppDispatch()
   const [loading, setLoading] = useState(false)
+  const [bookSearch, setBookSearch] = useState("")
   const searchParams = useSearchParams();
   const query = searchParams.get('search')
 
   async function getSearchBooks() {
     setLoading(true)    
-    const data = await fetch(`"https://us-central1-summaristt.cloudfunctions.net/getBooks?search=${query || ''}`);
-    const results = await data.json();
+    const library = await createLibrary()
+    const results = library.filter(book => parse(book).toLowerCase().includes(query.toLowerCase()))
     setLoading(false) 
     return results
   }
 
+  useEffect(() => {
+    if(bookSearch === "") return undefined
+    getSearchBooks(bookSearch)
+  }, [bookSearch])
  
   return (
     <>
@@ -37,8 +43,8 @@ export default function SearchBar() {
               <input
                 id="userInput"
                 type="text"
-                value={query || ""}
-                onChange={(e) => getSearchBooks(e.target.value)}
+                value={bookSearch}
+                onChange={(e) => setBookSearch(e.target.value)}
                 placeholder="Search for books"
               />
               <button 
