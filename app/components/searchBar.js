@@ -1,35 +1,30 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { IoSearch } from "react-icons/io5"
 import Image from "next/image"
 import logo from "/public/logo.png"
 import { useAppDispatch } from "../redux/hooks"
 import { openMenu } from "../redux/features/burgerMenuSlice"
-import { createLibrary } from "../redux/functions"
 import SearchItem from "./searchItem"
+import { useSearchParams } from 'next/navigation';
 
 
 export default function SearchBar() {
   const dispatch = useAppDispatch()
   const [loading, setLoading] = useState(false)
-  const [bookSearch, setBookSearch] = useState("")
-  
+  const searchParams = useSearchParams();
+  const query = searchParams.get('search')
+
   async function getSearchBooks() {
-    setLoading(true)
-    const library = await createLibrary()
-    const results = library.filter(book => parse(book).toLowerCase().includes(bookSearch.toLowerCase()))
-    setLoading(false)   
+    setLoading(true)    
+    const data = await fetch(`"https://us-central1-summaristt.cloudfunctions.net/getBooks?search=${query || ''}`);
+    const results = await data.json();
+    setLoading(false) 
     return results
   }
 
-  useEffect(() => {
-    if(bookSearch === "") return undefined
-    else {
-      getSearchBooks()
-    }    
-  }, [bookSearch])
-  
+ 
   return (
     <>
       <div className="search--bar">
@@ -42,8 +37,8 @@ export default function SearchBar() {
               <input
                 id="userInput"
                 type="text"
-                value={bookSearch}
-                onChange={(e) => {setBookSearch(e.target.value)}}
+                value={query || ""}
+                onChange={(e) => getSearchBooks(e.target.value)}
                 placeholder="Search for books"
               />
               <button 
@@ -52,7 +47,7 @@ export default function SearchBar() {
                   <IoSearch />
               </button>          
             </form>
-            {bookSearch === "" ?
+            {query === "" ?
             null
             :
             <div className="search--results">
