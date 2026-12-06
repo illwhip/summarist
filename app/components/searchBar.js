@@ -7,7 +7,6 @@ import logo from "/public/logo.png"
 import { useAppDispatch } from "../redux/hooks"
 import { openMenu } from "../redux/features/burgerMenuSlice"
 import SearchItem from "./searchItem"
-import { useSearchParams } from 'next/navigation';
 import { createLibrary } from "../redux/functions"
 
 
@@ -15,8 +14,7 @@ export default function SearchBar() {
   const dispatch = useAppDispatch()
   const [loading, setLoading] = useState(false)
   const [bookSearch, setBookSearch] = useState("")
-  const searchParams = useSearchParams();
-  const query = searchParams.get('search')
+ 
 
   async function getSearchBooks() {
     setLoading(true)    
