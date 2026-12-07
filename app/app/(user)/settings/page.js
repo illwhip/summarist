@@ -2,6 +2,7 @@
 
 import LoggedOutSettings from "@/app/components/loggedoutSetting"
 import { useAppSelector } from "@/app/redux/hooks"
+import Link from "next/link"
 
 
 export default function Settings() {
@@ -16,12 +17,14 @@ export default function Settings() {
             <div className="user--info--sub">
               <h3 className="user--heading">Your Subscription plan</h3>
               <p className="user--para">{user.subscriptionStatus}</p>
-              {user.subscriptionStatus === "Basic" ?
-              <button className="btn upgrade--btn" type="button" >
-                Upgrade to Premium
-              </button>
-              :
-              null}
+              {/* {user.subscriptionStatus === "Basic" ? */}
+              <Link href="/sales" >
+                <button className="btn upgrade--btn" type="button" >
+                  Upgrade to Premium
+                </button>
+              </Link>
+              {/* :
+              null} */}
             </div>
             <div className="user--info--sub">
               <h3 className="user--heading">Email</h3>

@@ -799,6 +799,10 @@ body {
   display: none;
 }
 
+.upgrade--btn {
+  max-width: 200px;
+}
+
 .saved--books--container {
   display: flex;
   flex-direction: column;

@@ -14,6 +14,9 @@ export default function Sales() {
   const [selectedBasic, setSelectedBasic] = useState(false)
   const [selectedPremium, setSelectedPremium] = useState(false)
 
+  const premium = "premium"
+  const basic = "basic"
+
   return (
     <>
       <div className="sales--container">
@@ -42,35 +45,37 @@ export default function Sales() {
           <h3>Choose the plan that fits you</h3>
           <form
             className="sales--plans--form"
-            onSubmit={planSelected}
+            onSubmit={() => setSelectedBasic(false)}
           >
-            <input
-              type="checkbox"
-              value="premium"
-              onChange={setSelectedPremium(true)}
-              id={premium}
-              checked={selectedPremium}
-            >
+            <div className="premium--plan">
+              <input
+                type="checkbox"
+                value="premium"
+                onChange={() => setSelectedPremium(true)}
+                id={premium}
+                checked={selectedPremium}
+              />
               <div className="plan--details">
                 <p className="plan--term">Premium Plus Yearly</p>
                 <p className="plan--price">$72.83/year</p>
                 <p className="plan--feature">7-day free trial included</p>
               </div>
-            </input>
+            </div>            
             <p>or</p>
-            <input
-              type="checkbox"
-              value="basic"
-              onChange={setSelectedBasic(true)}
-              id={basic}
-              checked={selectedBasic}
-            >
+            <div className="basic--plan">
+              <input
+                type="checkbox"
+                value="basic"
+                onChange={() => setSelectedBasic(true)}
+                id={basic}
+                checked={selectedBasic}
+              />
               <div className="plan--details">
                 <p className="plan--term">Premium Monthly</p>
                 <p className="plan--price">$12.37/month</p>
                 <p className="plan--feature">No trial included</p>
               </div>
-            </input>
+            </div>              
             <div className="sales--purchase">
               <button 
                 type="submit" 
