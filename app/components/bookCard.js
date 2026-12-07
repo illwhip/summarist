@@ -13,6 +13,13 @@ export default function BookCard({ book }){
         <div className="book-card--wrapper">
           <div>
             <img className="book--card--img" src={book.imageLink} alt="" />
+            {book.subscriptionRequired ? 
+            <div className="book--card--subscription">
+              <p>Premium</p>
+            </div>
+            :
+            null
+            }
           </div>
           <h4 className="book--card--title">{book.title}</h4>
           <p className="book--card--author">{book.author}</p>
