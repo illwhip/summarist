@@ -9,21 +9,27 @@ import pricing from "@/app/assets/pricing-top.png"
 import Footer from "../components/footer"
 import { useState } from "react"
 import classNames from "classnames"
+import Link from "next/link"
 
 
 export default function Sales() {
+  const [premiumPlan, setPremiumPlan] = useState(true)
+  const [basicPlan, setBasicPlan] = useState(false)
   const [faqOne, setFaqOne] = useState(false)
   const [faqTwo, setFaqTwo] = useState(false)
   const [faqThree, setFaqThree] = useState(false)
   const [faqFour, setFaqFour] = useState(false)
 
+  function selectPremium() {
+    setBasicPlan(false)
+    setPremiumPlan(true)
+  }
 
-  const [selectedBasic, setSelectedBasic] = useState(false)
-  const [selectedPremium, setSelectedPremium] = useState(false)
-
-  const premium = "premium"
-  const basic = "basic"
-
+  function selectBasic() {
+    setPremiumPlan(false)
+    setBasicPlan(true)
+  }
+  
   function closeFaq() {
     setFaqOne(false)
     setFaqTwo(false)
@@ -77,51 +83,52 @@ export default function Sales() {
         </div>
         <div className="sales--plans">
           <h3>Choose the plan that fits you</h3>
-          <form
-            className="sales--plans--form"
-            onSubmit={() => setSelectedBasic(false)}
-          >
-            <div className="premium--plan">
-              <input
-                type="checkbox"
-                value="premium"
-                onChange={() => setSelectedPremium(true)}
-                id={premium}
-                checked={selectedPremium}
-              />
+          <div className="sales--plans--form">
+            <button 
+              type="button"
+              onClick={selectPremium}
+              className={classNames("premium--plan", {"premium--plan--active": premiumPlan})}
+            >
+              <div className="selected--light">
+                <div className={classNames("selected--bulb", {"selected--bulb--on": premiumPlan})}></div>
+              </div>
               <div className="plan--details">
                 <p className="plan--term">Premium Plus Yearly</p>
                 <p className="plan--price">$72.83/year</p>
                 <p className="plan--feature">7-day free trial included</p>
               </div>
-            </div>            
+            </button>            
             <div className="space space--sales">
               <span className="space--text">or</span>
             </div>
-            <div className="basic--plan">
-              <input
-                type="checkbox"
-                value="basic"
-                onChange={() => setSelectedBasic(true)}
-                id={basic}
-                checked={selectedBasic}
-              />
+            <button 
+              type="button"
+              className={classNames("basic--plan", {"basic--plan--active": basicPlan})}
+              onClick={selectBasic}
+            >
+              <div className="checkbox--wrapper">
+                <div className="selected--light">
+                  <div className={classNames("selected--bulb", {"selected--bulb--on": basicPlan})}></div>
+                </div>
+              </div>
               <div className="plan--details">
                 <p className="plan--term">Premium Monthly</p>
                 <p className="plan--price">$12.37/month</p>
                 <p className="plan--feature">No trial included</p>
               </div>
-            </div>              
+            </button>              
             <div className="sales--purchase">
               <button 
-                type="submit" 
+                type="button" 
                 className="btn sales--btn"
               >
-                Start your free 7-day trial
+                <Link href="/payment">
+                  Start your free 7-day trial
+                </Link>
               </button>
               <p>Cancel your trial at any time before it ends, and you won't be charged.</p>
             </div>          
-          </form>
+          </div>
         </div>
         <div className="sales--faqs">
           <div className="sales--faq">
