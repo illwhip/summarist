@@ -445,6 +445,10 @@ button:disabled {
   font-weight: 500;
 }
 
+.skeleton--box {
+  background-color: #e5e7eb;
+}
+
 @media (max-width: 768px) {
   .landing__content {
     display: flex;
@@ -539,5 +543,240 @@ button:disabled {
 @media (max-width: 576px) {
   .nav__list--mobile {
     display: none;
+  }
+}
+
+/* Sales page */
+
+
+
+.sales--container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.sales--header {
+  background-color: #032b41;
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom-left-radius: 33%;
+  border-bottom-right-radius: 33%;
+  gap: 36px;
+  padding-top: 40px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.sales--header h2 {
+  font-size: 56px;
+  padding: 0 42px;
+}
+
+.sales--header p {
+  font-size: 20px;
+}
+
+.sales--img--wrapper {
+  max-width: 400px;
+  border-top-right-radius: 50%;
+  border-top-left-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.sales--img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+}
+
+.sales--points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  padding: 0 24px;
+}
+
+.sales--point {
+  color:#032b41;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 64px;
+  gap: 16px;
+}
+
+.sales--point--para {
+  font-size: 18px;
+}
+
+.text--highlight {
+  font-weight: 700;
+}
+
+.sales--plans {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 20px;
+}
+
+.sales--plans h3 {
+  color: #032b41;
+  font-size: 24px;
+}
+
+.sales--plans--form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 0 32px;
+}
+
+.premium--plan,
+.basic--plan {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  border: 4px solid #6b757b;
+  border-radius: 8px;
+  background-color: #eef1f2;
+  padding: 16px 32px;
+}
+
+.premium--plan:active,
+.basic--plan:active {
+  border: 4px solid #2bd97c;
+}
+
+.space {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.space--sales {
+  max-width: 300px;
+}
+
+.space--text {
+  margin: 0 24px;
+  font-size: 14px;
+  color: #394547;
+  font-weight: 500;
+}
+
+.space::before,
+.space::after {
+  content: "";
+  display: block;
+  flex-grow: 1;
+  height: 1px;
+  background: #bac8ce;
+}
+
+.plan--details {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-left: 16px;
+}
+
+.sales--purchase {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.sales--btn {
+  max-width: 300px;
+}
+
+.sales--purchase p {
+  background-color: #fff;
+  width: 100vw;
+  height: 120px;
+  color:#6b757b;
+}
+
+.sales--faqs {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
+  gap: 20px;
+}
+
+.sales--faq {  
+  width: 100%;
+  border-bottom: 2px solid #e8ebed;
+}
+
+.sales--accordion--btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sales--accordion--btn h3 {
+  color: #032b41;
+  font-size: 24px;
+  padding: 16px 0;
+}
+
+.arrow--wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  transform: rotate(0);
+  transition: all .3s ease;
+}
+
+.arrow--wrapper--open {
+  transform: rotate(180deg)
+}
+
+.faq--para {
+  display: none;
+  padding-bottom: 16px;
+  transition: all .3s ease;
+}
+
+.faq--para--open {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .sales--header {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .sales--points {
+    flex-direction: column;
+
   }
 }

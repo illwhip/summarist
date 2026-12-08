@@ -8,25 +8,59 @@ import Image from "next/image"
 import pricing from "@/app/assets/pricing-top.png"
 import Footer from "../components/footer"
 import { useState } from "react"
+import classNames from "classnames"
 
 
 export default function Sales() {
+  const [faqOne, setFaqOne] = useState(false)
+  const [faqTwo, setFaqTwo] = useState(false)
+  const [faqThree, setFaqThree] = useState(false)
+  const [faqFour, setFaqFour] = useState(false)
+
+
   const [selectedBasic, setSelectedBasic] = useState(false)
   const [selectedPremium, setSelectedPremium] = useState(false)
 
   const premium = "premium"
   const basic = "basic"
 
+  function closeFaq() {
+    setFaqOne(false)
+    setFaqTwo(false)
+    setFaqThree(false)
+    setFaqFour(false)
+  }
+
+  function openFaqOne() {
+    closeFaq()
+    setFaqOne(true)
+  }
+
+  function openFaqTwo() {
+    closeFaq()
+    setFaqTwo(true)
+  }
+
+  function openFaqThree() {
+    closeFaq()
+    setFaqThree(true)
+  }
+
+  function openFaqFour() {
+    closeFaq()
+    setFaqFour(true)
+  }
+
   return (
     <>
       <div className="sales--container">
-        <div className="sale--header">
+        <div className="sales--header">
           <h2>Get unlimited access to many amazing books to read</h2>
           <p>Turn ordinary moments into amazing learning opportunities</p>
-        </div>
-        <figure className="sales--img--wrapper">
-          <Image src={pricing} alt="" />
+          <figure className="sales--img--wrapper">
+          <Image className="sales--img" src={pricing} alt="" />
         </figure>
+        </div>        
         <div className="sales--points">
           <div className="sales--point">
             <AiFillFileText />
@@ -61,7 +95,9 @@ export default function Sales() {
                 <p className="plan--feature">7-day free trial included</p>
               </div>
             </div>            
-            <p>or</p>
+            <div className="space space--sales">
+              <span className="space--text">or</span>
+            </div>
             <div className="basic--plan">
               <input
                 type="checkbox"
@@ -83,30 +119,62 @@ export default function Sales() {
               >
                 Start your free 7-day trial
               </button>
-              <p>Cancel your tial at any time before it ends, and you won't be charged.</p>
+              <p>Cancel your trial at any time before it ends, and you won't be charged.</p>
             </div>          
           </form>
         </div>
         <div className="sales--faqs">
           <div className="sales--faq">
-            <h3>How does the free 7-day trial work?</h3>
-            <IoIosArrowDown />
-            <p>Begin your complimentary 7-day trial with Summarist annua membership. You are under no obligation to continue your subscription, and you will only be billed when the trial period expires. With Premium access, you can learn at your own pace and as frequently as you desire, and you may terminate your subsciption prior to the conclusion of the 7-day free trial.</p>
+            <button 
+              type="button" 
+              className="sales--accordion--btn"
+              onClick={faqOne ? closeFaq : openFaqOne}
+            >              
+              <h3>How does the free 7-day trial work?</h3>
+              <div className={classNames("arrow--wrapper", {"arrow--wrapper--open": faqOne})}>
+                <IoIosArrowDown />
+              </div>
+            </button>
+            <p className={classNames("faq--para", {"faq--para--open": faqOne})}>Begin your complimentary 7-day trial with Summarist annua membership. You are under no obligation to continue your subscription, and you will only be billed when the trial period expires. With Premium access, you can learn at your own pace and as frequently as you desire, and you may terminate your subsciption prior to the conclusion of the 7-day free trial.</p>
           </div>
           <div className="sales--faq">
-            <h3>Can I switch subscriptions from monthly to yearly, or yearly to monthly?</h3>
-            <IoIosArrowDown />
-            <p>While an annual plan is active, it is not feasible to switch to a monthly plan. However, once the current month ends, transitioning from a monthly plan to an annual plan is an option.</p>
+            <button 
+              type="button" 
+              className="sales--accordion--btn"
+              onClick={faqTwo ? closeFaq : openFaqTwo}
+            >
+              <h3>Can I switch subscriptions from monthly to yearly, or yearly to monthly?</h3>
+              <div className={classNames("arrow--wrapper", {"arrow--wrapper--open": faqTwo})}>
+                <IoIosArrowDown />
+              </div>
+            </button>
+            <p className={classNames("faq--para", {"faq--para--open": faqTwo})}>While an annual plan is active, it is not feasible to switch to a monthly plan. However, once the current month ends, transitioning from a monthly plan to an annual plan is an option.</p>
           </div>
           <div className="sales--faq">
-            <h3>What's included in the Premium plan?</h3>
-            <IoIosArrowDown />
-            <p>Premium membership provides you with the ultimate Summarist experience, including unrestricted entry to many best-selling books high-quality audio, the ability to download titles for offline reading, and the option to send your reads to your Kindle.</p>
+            <button 
+              type="button" 
+              className="sales--accordion--btn"
+              onClick={faqThree ? closeFaq : openFaqThree}
+            >              
+              <h3>What's included in the Premium plan?</h3>
+              <div className={classNames("arrow--wrapper", {"arrow--wrapper--open": faqThree})}>
+                <IoIosArrowDown />
+              </div>
+            </button>
+            <p className={classNames("faq--para", {"faq--para--open": faqThree})}>Premium membership provides you with the ultimate Summarist experience, including unrestricted entry to many best-selling books high-quality audio, the ability to download titles for offline reading, and the option to send your reads to your Kindle.</p>
           </div>
           <div className="sales--faq">
-            <h3>Can I cancel during my trial or subscription?</h3>
-            <IoIosArrowDown />
-            <p>You will not be charged if you cancel your trial before its conclusion. While you will not have complete access to the entire Summarist library, you can still expand your knowledge with one curated book per day.</p>
+            <button 
+              type="button" 
+              className="sales--accordion--btn"
+              onClick={faqFour ? closeFaq : openFaqFour}
+            >
+              <h3>Can I cancel during my trial or subscription?</h3>
+              <div className={classNames("arrow--wrapper", {"arrow--wrapper--open": faqFour})}>
+                <IoIosArrowDown />
+              </div>
+            </button>
+            <p className={classNames("faq--para", {"faq--para--open": faqFour})}>You will not be charged if you cancel your trial before its conclusion. While you will not have complete access to the entire Summarist library, you can still expand your knowledge with one curated book per day.</p>
           </div>
         </div>
       </div>

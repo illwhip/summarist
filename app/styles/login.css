@@ -114,29 +114,6 @@
   padding: 0 12px;
 }
 
-.space {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  margin: 16px 0;
-}
-
-.space--text {
-  margin: 0 24px;
-  font-size: 14px;
-  color: #394547;
-  font-weight: 500;
-}
-
-.space::before,
-.space::after {
-  content: "";
-  display: block;
-  flex-grow: 1;
-  height: 1px;
-  background: #bac8ce;
-}
-
 .login-text {
   cursor: pointer;
   text-align: center;

@@ -4,27 +4,26 @@ import BookCard from "@/app/components/bookCard"
 import { getRecommendedBooks, getSelectedBook, getSuggestedBooks } from "@/app/redux/functions"
 import Link from "next/link"
 import { FaPlayCircle } from "react-icons/fa"
+import { Suspense } from "react"
+import Skeleton from "@/app/components/skeleton"
 
 
+export default function ForYou() {
+  return (
+    <Suspense fallback={<Skeleton width="100%" height="150px" borderRadius="4px" />}>
+      <Books />
+    </Suspense>
+  );
+}
 
-export default async function ForYou() {
+
+export default async function Books() {
   const [ selected, recommended, suggested ] = await Promise.all([
     getSelectedBook(),
     getRecommendedBooks(),
     getSuggestedBooks()
   ])
 
-
-  function parseTime() {
-    const time = "03:28"
-
-    const parts = time.split(":");
-    if (parts.length !== 2) return null; 
-    const minutes = Number(parts[0]) + "mins";
-    const seconds = Number(parts[1]) + "secs";
-    if (isNaN(minutes) || isNaN(seconds)) return null; 
-    return {minutes, seconds};
-  }
 
   return(
     <div className="for__you--container">
