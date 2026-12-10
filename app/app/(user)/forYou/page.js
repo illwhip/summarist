@@ -17,7 +17,7 @@ export default function ForYou() {
 }
 
 
-export default async function Books() {
+export async function Books() {
   const [ selected, recommended, suggested ] = await Promise.all([
     getSelectedBook(),
     getRecommendedBooks(),

@@ -10,6 +10,7 @@ import Footer from "../components/footer"
 import { useState } from "react"
 import classNames from "classnames"
 import Link from "next/link"
+import FaqAccordion from "../components/faqAccordion"
 
 
 export default function Sales() {
@@ -184,6 +185,7 @@ export default function Sales() {
             <p className={classNames("faq--para", {"faq--para--open": faqFour})}>You will not be charged if you cancel your trial before its conclusion. While you will not have complete access to the entire Summarist library, you can still expand your knowledge with one curated book per day.</p>
           </div>
         </div>
+        <FaqAccordion />
       </div>
       <Footer />
     </>
