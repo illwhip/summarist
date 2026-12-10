@@ -804,13 +804,33 @@ button:disabled {
 }
 
 .faq--para {
-  display: none;
+  display: grid;
+  grid-template-rows: 0fr;
   padding-bottom: 16px;
-  transition: all .3s ease;
+  transition: grid-template-rows 0.3s ease;
+  overflow: hidden;
 }
 
 .faq--para--open {
-  display: block;
+  grid-template-rows: 1fr;
+}
+
+.faq--answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.faq--answer--open {
+  grid-template-rows: 1fr;
+}
+
+.faq--answer--inner {
+  overflow: hidden;
+}
+
+.faq--answer--inner p {
+  padding-bottom: 16px;
 }
 
 @media (max-width: 768px) {
