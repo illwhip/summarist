@@ -2,14 +2,15 @@
 
 import Link from "next/link"
 import { SlMicrophone } from "react-icons/sl"
+import { useAppSelector } from "../redux/hooks"
 
-export default function ListenButton({ id }){
+export default function ListenButton({ id, subReq }){
+   const user = useAppSelector((state) => state.user)
 
   return(
-    <Link href={`/app/bookPlayer/${id}`} >
+    <Link href={!subReq ? `/app/bookPlayer/${id}` : user.subscriptionStatus === "premium" ? `/app/bookPlayer/${id}` : "/sales" } >
       <button 
         className="read__book" 
-        // onClick={() => dispatchEvent(bookOpen)}
       >
         <SlMicrophone /> Listen
       </button>

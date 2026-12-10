@@ -46,8 +46,8 @@ export default async function Book({ params }) {
             </div>
           </div>
           <div className="book--options">
-            <ReadButton id={book.id} />
-            <ListenButton id={book.id}/>                      
+            <ReadButton id={book.id} subReq={book.subscriptionRequired}/>
+            <ListenButton id={book.id} subReq={book.subscriptionRequired}/>                      
           </div>
           <FavoriteBtn book={book} initialFavorite={initialFavorite}/>
         </div>

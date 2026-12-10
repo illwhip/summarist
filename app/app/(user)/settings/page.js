@@ -17,14 +17,11 @@ export default function Settings() {
             <div className="user--info--sub">
               <h3 className="user--heading">Your Subscription plan</h3>
               <p className="user--para">{user.subscriptionStatus}</p>
-              {/* {user.subscriptionStatus === "Basic" ? */}
               <Link href="/sales" >
                 <button className="btn upgrade--btn" type="button" >
                   Upgrade to Premium
                 </button>
               </Link>
-              {/* :
-              null} */}
             </div>
             <div className="user--info--sub">
               <h3 className="user--heading">Email</h3>
@@ -32,7 +29,7 @@ export default function Settings() {
             </div>
           </>        
         :
-        <LoggedOutSettings page="settings"/> 
+        <LoggedOutSettings page="see your settings"/> 
         }
       </div>
     </div>    

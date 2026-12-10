@@ -16,6 +16,6 @@ export default function MyLibContent({ favorites, finished }) {
       <FinishedLib finished={finished} />
     </div>
     :
-    <LoggedOutSettings page="library"/>
+    <LoggedOutSettings page="see your library"/>
   )
 } 
