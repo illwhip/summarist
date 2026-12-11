@@ -557,6 +557,7 @@ button:disabled {
   gap: 24px;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .sales--header {
@@ -608,7 +609,7 @@ button:disabled {
   align-items: center;
   text-align: center;
   gap: 24px;
-  padding: 0 24px;
+  padding: 48px 32px;
 }
 
 .sales--point {
@@ -748,8 +749,13 @@ button:disabled {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  background-color: #fff;
   gap: 16px;
   padding-top: 32px;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
 }
 
 .sales--btn {
@@ -757,10 +763,10 @@ button:disabled {
 }
 
 .sales--purchase p {
-  background-color: #fff;
   width: 100vw;
   height: 120px;
   color:#6b757b;
+  padding-top: 12px;
 }
 
 .sales--faqs {
@@ -829,6 +835,5 @@ button:disabled {
 
   .sales--points {
     flex-direction: column;
-
   }
 }

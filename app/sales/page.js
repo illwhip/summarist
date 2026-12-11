@@ -117,19 +117,19 @@ export default function Sales() {
                 <p className="plan--price">$12.37/month</p>
                 <p className="plan--feature">No trial included</p>
               </div>
-            </button>              
-            <div className="sales--purchase">
-              <button 
-                type="button" 
-                className="btn sales--btn"
-              >
-                <Link href="/payment">
-                  {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
-                </Link>
-              </button>
-              <p>{basicPlan ? "30-day money back guarantee, no questions asked." : "Cancel your trial at any time before it ends, and you won't be charged."}</p>
-            </div>          
+            </button> 
           </div>
+        </div>
+        <div className="sales--purchase">
+          <button 
+            type="button" 
+            className="btn sales--btn"
+          >
+            <Link href="/payment">
+              {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
+            </Link>
+          </button>
+          <p>{basicPlan ? "30-day money back guarantee, no questions asked." : "Cancel your trial at any time before it ends, and you won't be charged."}</p>
         </div>
         <FaqAccordion />
       </div>
