@@ -3,7 +3,6 @@
 import { AiFillFileText } from "react-icons/ai"
 import { RiPlantFill } from "react-icons/ri"
 import { FaHandshake } from "react-icons/fa"
-import { IoIosArrowDown } from "react-icons/io"
 import Image from "next/image"
 import pricing from "@/app/assets/pricing-top.png"
 import Footer from "../components/footer"
@@ -11,15 +10,15 @@ import { useState } from "react"
 import classNames from "classnames"
 import Link from "next/link"
 import FaqAccordion from "../components/faqAccordion"
+import { app } from "../firebase/init"
+import { useRouter } from "next/navigation"
+import { getCheckoutUrl } from "../firebase/stripe"
 
 
 export default function Sales() {
+  const router = useRouter()
   const [premiumPlan, setPremiumPlan] = useState(true)
   const [basicPlan, setBasicPlan] = useState(false)
-  const [faqOne, setFaqOne] = useState(false)
-  const [faqTwo, setFaqTwo] = useState(false)
-  const [faqThree, setFaqThree] = useState(false)
-  const [faqFour, setFaqFour] = useState(false)
 
   function selectPremium() {
     setBasicPlan(false)
@@ -30,33 +29,19 @@ export default function Sales() {
     setPremiumPlan(false)
     setBasicPlan(true)
   }
+
+  async function buyYearly() {
+    const priceYearly = "prod_VnD43Gy1sDt8Ft"
+    const checkoutUrl = await getCheckoutUrl(app, priceYearly)
+    router.push(checkoutUrl)
+  }
+
+  async function buyMonthly() {
+    const priceMonthly = "prod_VnD52m7tUCioEX"
+    const checkoutUrl = await getCheckoutUrl(app, priceMonthly)
+    router.push(checkoutUrl)
+  }
   
-  function closeFaq() {
-    setFaqOne(false)
-    setFaqTwo(false)
-    setFaqThree(false)
-    setFaqFour(false)
-  }
-
-  function openFaqOne() {
-    closeFaq()
-    setFaqOne(true)
-  }
-
-  function openFaqTwo() {
-    closeFaq()
-    setFaqTwo(true)
-  }
-
-  function openFaqThree() {
-    closeFaq()
-    setFaqThree(true)
-  }
-
-  function openFaqFour() {
-    closeFaq()
-    setFaqFour(true)
-  }
 
   return (
     <>
@@ -124,10 +109,9 @@ export default function Sales() {
           <button 
             type="button" 
             className="btn sales--btn"
+            onClick={premiumPlan ? buyYearly : buyMonthly}
           >
-            <Link href="/payment">
-              {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
-            </Link>
+            {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
           </button>
           <p>{basicPlan ? "30-day money back guarantee, no questions asked." : "Cancel your trial at any time before it ends, and you won't be charged."}</p>
         </div>
