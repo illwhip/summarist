@@ -7,6 +7,7 @@ import Link from "next/link"
 
 export default function Settings() {
   const user = useAppSelector((state) => state.user)
+ 
 
   return (
     <div className="settings--container">
@@ -16,7 +17,7 @@ export default function Settings() {
           <>
             <div className="user--info--sub">
               <h3 className="user--heading">Your Subscription plan</h3>
-              <p className="user--para">{user.subscriptionStatus}</p>
+              <p className="user--para">status</p>
               <Link href="/sales" >
                 <button className="btn upgrade--btn" type="button" >
                   Upgrade to Premium

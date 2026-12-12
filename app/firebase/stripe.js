@@ -4,7 +4,7 @@ import { getAuth } from "firebase/auth"
 import { addDoc, collection, getFirestore, onSnapshot } from "firebase/firestore"
 import { app } from "./init"
 
-export async function getCheckoutUrl() {
+export const getCheckoutUrl = async () => {
   const auth = getAuth(app)
   const userId = auth.currentUser?.uid
   if(!user) throw new Error("User is not authenticated")
