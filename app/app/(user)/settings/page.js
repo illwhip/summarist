@@ -32,11 +32,12 @@ export default function Settings() {
             <div className="user--info--sub">
               <h3 className="user--heading">Your Subscription plan</h3>
               <p className="user--para">{isPremium ? "Premium-plus" : "Basic"}</p>
+              {isPremium ? null : 
               <Link href="/sales" >
                 <button className="btn upgrade--btn" type="button" >
                   Upgrade to Premium
                 </button>
-              </Link>
+              </Link>}
             </div>
             <div className="user--info--sub">
               <h3 className="user--heading">Email</h3>
