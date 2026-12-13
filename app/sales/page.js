@@ -1,5 +1,6 @@
 "use client"
 
+import { AiOutlineLoading3Quarters } from "react-icons/ai"
 import { AiFillFileText } from "react-icons/ai"
 import { RiPlantFill } from "react-icons/ri"
 import { FaHandshake } from "react-icons/fa"
@@ -18,6 +19,7 @@ export default function Sales() {
   const router = useRouter()
   const [premiumPlan, setPremiumPlan] = useState(true)
   const [basicPlan, setBasicPlan] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   function selectPremium() {
     setBasicPlan(false)
@@ -30,18 +32,19 @@ export default function Sales() {
   }
 
   async function buyYearly() {
+    setLoading(true)
     const priceId = "price_1UlcejKdG1o0AQu8uhfY86gK"
     const checkoutUrl = await getCheckoutUrl(app, priceId)
     router.push(checkoutUrl)
   }
 
   async function buyMonthly() {
+    setLoading(true)
     const priceId = "price_1UlcfVKdG1o0AQu8WgMxCq42"
     const checkoutUrl = await getCheckoutUrl(app, priceId)
     router.push(checkoutUrl)
   }
   
-
   return (
     <>
       <div className="sales--container">
@@ -110,7 +113,12 @@ export default function Sales() {
             className="btn sales--btn"
             onClick={premiumPlan ? buyYearly : buyMonthly}
           >
-            {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
+            <span className={classNames("sales--btn--text", {"sales--btn--text--active" : loading})}>
+              {basicPlan ? "Start your first month" : "Start your free 7-day trial"}
+            </span>
+            <span className={classNames("loading--icon", {"loading--icon--active": loading})}>
+              <AiOutlineLoading3Quarters />
+            </span>
           </button>
           <p>{basicPlan ? "30-day money back guarantee, no questions asked." : "Cancel your trial at any time before it ends, and you won't be charged."}</p>
         </div>

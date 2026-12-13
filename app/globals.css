@@ -762,6 +762,34 @@ button:disabled {
   max-width: 300px !important;
 }
 
+.sales--btn--text--active {
+  display: none;
+}
+
+.loading--icon {
+  display: none;
+  color: #fff;
+  font-size: 24px;
+}
+
+.loading--icon--active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: rotate 900ms infinite linear;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
 .sales--purchase p {
   width: 100vw;
   height: 120px;
