@@ -8,7 +8,6 @@ import pricing from "@/app/assets/pricing-top.png"
 import Footer from "../components/footer"
 import { useState } from "react"
 import classNames from "classnames"
-import Link from "next/link"
 import FaqAccordion from "../components/faqAccordion"
 import { app } from "../firebase/init"
 import { useRouter } from "next/navigation"
@@ -31,14 +30,14 @@ export default function Sales() {
   }
 
   async function buyYearly() {
-    const priceYearly = "prod_VnD43Gy1sDt8Ft"
-    const checkoutUrl = await getCheckoutUrl(app, priceYearly)
+    const priceId = "price_1UlcejKdG1o0AQu8uhfY86gK"
+    const checkoutUrl = await getCheckoutUrl(app, priceId)
     router.push(checkoutUrl)
   }
 
   async function buyMonthly() {
-    const priceMonthly = "prod_VnD52m7tUCioEX"
-    const checkoutUrl = await getCheckoutUrl(app, priceMonthly)
+    const priceId = "price_1UlcfVKdG1o0AQu8WgMxCq42"
+    const checkoutUrl = await getCheckoutUrl(app, priceId)
     router.push(checkoutUrl)
   }
   

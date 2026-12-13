@@ -15,7 +15,7 @@ import CreateModal from "./components/createModal";
 export default function Home() {
     
   return (
-    <>
+    <>      
       <Nav />
       <CreateModal />
       <section id="landing">

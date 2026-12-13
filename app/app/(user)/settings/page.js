@@ -1,13 +1,27 @@
 "use client"
 
 import LoggedOutSettings from "@/app/components/loggedoutSetting"
+import { checkSubStatus } from "@/app/firebase/checkSubStatus"
+import { app } from "@/app/firebase/init"
 import { useAppSelector } from "@/app/redux/hooks"
+import { getAuth } from "firebase/auth"
 import Link from "next/link"
-
+import { useEffect, useState } from "react"
 
 export default function Settings() {
   const user = useAppSelector((state) => state.user)
- 
+  const [isPremium, setIsPremium] = useState(false)
+  const auth = getAuth(app)
+  
+  useEffect(() => {
+    const checkPremium = async () => {
+      const newPremiumStatus = auth.currentUser
+        ? await checkSubStatus(app)
+        : false
+      setIsPremium(newPremiumStatus)
+    }
+    checkPremium()
+  }, [app, auth.currentUser?.uid])
 
   return (
     <div className="settings--container">
@@ -17,7 +31,7 @@ export default function Settings() {
           <>
             <div className="user--info--sub">
               <h3 className="user--heading">Your Subscription plan</h3>
-              <p className="user--para">status</p>
+              <p className="user--para">{isPremium ? "Premium-plus" : "Basic"}</p>
               <Link href="/sales" >
                 <button className="btn upgrade--btn" type="button" >
                   Upgrade to Premium

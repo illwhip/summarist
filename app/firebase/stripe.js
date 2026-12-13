@@ -2,15 +2,20 @@
 
 import { getAuth } from "firebase/auth"
 import { addDoc, collection, getFirestore, onSnapshot } from "firebase/firestore"
-import { app } from "./init"
 
-export const getCheckoutUrl = async () => {
+
+export const getCheckoutUrl = async (app, priceId) => {
   const auth = getAuth(app)
   const userId = auth.currentUser?.uid
-  if(!user) throw new Error("User is not authenticated")
+  if(!userId) throw new Error("User is not authenticated")
   
   const db = getFirestore(app)
-  const checkoutSessionRef = collection(db, userId)
+  const checkoutSessionRef = collection(
+    db,
+    "customers",
+    userId,
+    "checkout_sessions"
+  )
   const docRef = await addDoc(checkoutSessionRef, {
     price: priceId,
     success_url: window.location.origin,
