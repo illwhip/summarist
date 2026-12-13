@@ -5,7 +5,7 @@ import { getFirestore } from 'firebase/firestore';
 
 const db = getFirestore();
 
-const docRef = await addDoc(
+const trialPeriod = await addDoc(
   collection(
     db,
     "customers",
@@ -15,7 +15,7 @@ const docRef = await addDoc(
   {
     price: "price_1UlcejKdG1o0AQu8uhfY86gK",
     trial_period_days: 7,
-    success_url: window.location.origin,
-    cancel_url: window.location.origin,
+    success_url: `${window.location.origin}/app/myLibrary`,
+    cancel_url: `${window.location.origin}/app/foryou`,
   }
 );

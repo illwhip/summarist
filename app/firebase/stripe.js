@@ -18,7 +18,7 @@ export const getCheckoutUrl = async (app, priceId) => {
   )
   const docRef = await addDoc(checkoutSessionRef, {
     price: priceId,
-    success_url: `${window.location.origin}/myLibrary`,
+    success_url: `${window.location.origin}/app/myLibrary`,
     cancel_url: `${window.location.origin}/app/forYou`
   })
 
