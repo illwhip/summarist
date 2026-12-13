@@ -34,3 +34,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+I updated the website in two ways to make it better.  On the original website there is a logo in the NavBar that is hidden.  I imagine it is supposed to become visible when the sidebar disappears, but it doesn't.  My website has this logo visible after the sibebar disappears. My second improvement is the text size options in the sidebar have no effect on the original site once the screen drops below 768px. My website the buttons remain active allowing mobile users to adjust text size as well.
