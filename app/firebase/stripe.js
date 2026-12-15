@@ -16,11 +16,19 @@ export const getCheckoutUrl = async (app, priceId) => {
     userId,
     "checkout_sessions"
   )
+  if(priceId === "price_1UlcejKdG1o0AQu8uhfY86gK") {
+  const docRef = await addDoc(checkoutSessionRef, {
+    price: priceId,
+    trial_period_days: 7,
+    success_url: `${window.location.origin}/app/myLibrary`,
+    cancel_url: `${window.location.origin}/app/forYou`
+  })}
+  else {
   const docRef = await addDoc(checkoutSessionRef, {
     price: priceId,
     success_url: `${window.location.origin}/app/myLibrary`,
     cancel_url: `${window.location.origin}/app/forYou`
-  })
+  })}
 
   return new Promise((resolve, reject) => {
     const unsubscribe = onSnapshot(docRef, (snap) => {
