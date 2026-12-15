@@ -938,6 +938,10 @@ body {
   max-width: 100%;
 }
 
+.player--logged--out--container {
+  margin-left: -200;
+}
+
 @media (max-width: 1200px) {
   .selected--book {
     width: 70%;
@@ -994,6 +998,10 @@ body {
 
   .book--subtitle {
     font-size: 18px;
+  }
+
+  .player--logged--out--container {
+    margin-left: 0;
   }
 }
 

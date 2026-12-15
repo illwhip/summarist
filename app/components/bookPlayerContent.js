@@ -23,7 +23,9 @@ export default function BookPlayerContent({ book }) {
           <p className={`player--summary--para ${activeSize}`}>{book.summary}</p>
         </div>
         :
-        <LoggedOutSettings page="read and listen to the book"/>}
+        <div className="player--logged--out--container">
+          <LoggedOutSettings page="read and listen to the book"/>
+        </div>}
       </div>
     )
   }
