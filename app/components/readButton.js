@@ -2,18 +2,31 @@
 
 import Link from "next/link"
 import { LuBookOpenText } from "react-icons/lu"
-import { useAppSelector } from "../redux/hooks"
+import { useEffect, useState } from "react"
+import { getAuth } from "firebase/auth"
+import { app } from "@/app/firebase/init"
+import { checkSubStatus } from "../firebase/checkSubStatus"
 
-
-export default function ReadButton({ id, subReq }){
-  const user = useAppSelector((state) => state.user)
+export default function ReadButton({ id, subReq, text }){
+  const [isPremium, setIsPremium] = useState(false)
+  const auth = getAuth(app)
+    
+    useEffect(() => {
+      const checkPremium = async () => {
+        const newPremiumStatus = auth.currentUser
+          ? await checkSubStatus(app)
+          : false
+        setIsPremium(newPremiumStatus)
+      }
+      checkPremium()
+    }, [app, auth.currentUser?.uid])
 
   return(
-    <Link href={!subReq ? `/app/bookPlayer/${id}` : user.subscriptionStatus === "premium-plus" ? `/app/bookPlayer/${id}` : "/sales" }  >
+    <Link href={!subReq ? `/app/bookPlayer/${id}` : isPremium ? `/app/bookPlayer/${id}` : "/sales" }  >
       <button 
         className="read__book" 
       >
-        <LuBookOpenText /> Read
+        <LuBookOpenText /> {text}
       </button>
     </Link>
   )

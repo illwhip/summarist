@@ -5,7 +5,6 @@ import { LuClock } from "react-icons/lu"
 import { HiOutlineLightBulb } from "react-icons/hi"
 import { findBook } from "@/app/redux/functions"
 import ReadButton from "@/app/components/readButton"
-import ListenButton from "@/app/components/listenButton"
 import FavoriteBtn from "@/app/components/favoriteBtn"
 import { getFavoriteBooks } from "@/app/redux/books"
 
@@ -46,8 +45,8 @@ export default async function Book({ params }) {
             </div>
           </div>
           <div className="book--options">
-            <ReadButton id={book.id} subReq={book.subscriptionRequired}/>
-            <ListenButton id={book.id} subReq={book.subscriptionRequired}/>                      
+            <ReadButton id={book.id} subReq={book.subscriptionRequired} text={"Read"}/>
+            <ReadButton id={book.id} subReq={book.subscriptionRequired} text={"Listen"}/>              
           </div>
           <FavoriteBtn book={book} initialFavorite={initialFavorite}/>
         </div>

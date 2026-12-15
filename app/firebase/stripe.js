@@ -22,13 +22,27 @@ export const getCheckoutUrl = async (app, priceId) => {
     trial_period_days: 7,
     success_url: `${window.location.origin}/app/myLibrary`,
     cancel_url: `${window.location.origin}/app/forYou`
-  })}
+  })
+  return new Promise((resolve, reject) => {
+    const unsubscribe = onSnapshot(docRef, (snap) => {
+      const { error, url } = snap.data() 
+      if(error) {
+        unsubscribe()
+        reject(new Error(`An error occurred: ${error.message}`))
+      }
+      if(url) {
+        unsubscribe()
+        resolve(url)
+      }
+    })
+  })
+  }
   else {
   const docRef = await addDoc(checkoutSessionRef, {
     price: priceId,
     success_url: `${window.location.origin}/app/myLibrary`,
     cancel_url: `${window.location.origin}/app/forYou`
-  })}
+  })
 
   return new Promise((resolve, reject) => {
     const unsubscribe = onSnapshot(docRef, (snap) => {
@@ -43,5 +57,5 @@ export const getCheckoutUrl = async (app, priceId) => {
       }
     })
   })
-
+  }
 }
