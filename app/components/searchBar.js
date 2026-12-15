@@ -38,7 +38,19 @@ export default function SearchBar() {
             <Image className="logo--img search--bar--logo" src={logo} alt="Summarist Icon" />
           </figure>
           <div className="search--bar--wrapper">
-            <form className="search--form">
+            <form 
+              className="search--form" 
+              onSubmit={(e) => {
+                if (pending) {
+                  e.preventDefault();
+                  return;
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                e.preventDefault();
+              }
+            }}>
               <input
                 id="userInput"
                 type="text"
