@@ -3,6 +3,8 @@
 import { useRef, useState } from "react"
 import { RiForward10Fill, RiReplay10Line } from "react-icons/ri"
 import { IoPlayCircleSharp, IoPauseCircleSharp } from "react-icons/io5"
+import { markFinished } from "../redux/books"
+import { auth } from "../firebase/init"
 
 export function formatTime(seconds) {
   const min = Math.floor(seconds / 60)
@@ -36,21 +38,11 @@ export default function Player({ book }) {
   }
 
   async function handleMarkFinished() {
-    const response = await fetch(`/api/finished/${book.id}`, {
-      method: "PATCH",
-    });
+    if (!auth.currentUser) return;
 
-    if (!response.ok) {
-      console.error("Could not mark finished");
-      return;
-    }
+    await markFinished(book.id);
   }
   
-  if(currentTime === duration) {
-    const id = book.id
-    handleMarkFinished(id)
-  }
-
   return (
     <div className="player--box">
       <audio
@@ -58,7 +50,10 @@ export default function Player({ book }) {
         src={book.audioLink}
         onLoadedMetadata={() => setDuration(audioRef.current.duration)}
         onTimeUpdate={() => setCurrentTime(audioRef.current.currentTime)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={() => {
+          setIsPlaying(false);
+          handleMarkFinished().catch(console.error);
+        }}      
       />
       <div className="player--content">
         <div className="book--playing">

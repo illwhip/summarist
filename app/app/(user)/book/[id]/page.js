@@ -6,18 +6,15 @@ import { HiOutlineLightBulb } from "react-icons/hi"
 import { findBook } from "@/app/redux/functions"
 import ReadButton from "@/app/components/readButton"
 import FavoriteBtn from "@/app/components/favoriteBtn"
-import { getFavoriteBooks } from "@/app/redux/books"
 
 export const dynamic = "force-dynamic"
 
 export default async function Book({ params }) {
   const { id } = await params
-  const [book, favorites] = await Promise.all([
-    findBook(id),
-    getFavoriteBooks(),
-  ])
+  const book = await findBook(id)
+
   var tags = book.tags
-  const initialFavorite = favorites.some((favorite) => favorite.id === book.id)
+  
 
   return (
     <div className="book--page">
@@ -48,7 +45,7 @@ export default async function Book({ params }) {
             <ReadButton id={book.id} subReq={book.subscriptionRequired} text={"Read"}/>
             <ReadButton id={book.id} subReq={book.subscriptionRequired} text={"Listen"}/>              
           </div>
-          <FavoriteBtn book={book} initialFavorite={initialFavorite}/>
+          <FavoriteBtn book={book} />
         </div>
         <div className="book__cover--wrapper">
           <img src={book.imageLink} alt="Book cover" />

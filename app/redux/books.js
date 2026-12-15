@@ -1,47 +1,43 @@
-import "server-only"
 import { findBook } from "./functions"
-import { getFirestore, collection, doc, getDoc, setDoc, addDoc } from "firebase/firestore"
-import { app } from "../firebase/init";
+import { collection, doc, getDoc, setDoc } from "firebase/firestore"
+import { auth, db } from "../firebase/init";
 
 
 export async function LibraryFile() {
-  const db = getFirestore(app)
-  const library = await getDoc(doc(db, "books", "1"))
-  return library
-} 
+  const user = auth.currentUser;
+  if (!user) return [];
 
-export async function saveBook() {
-  const db = getFirestore(app);
-  await setDoc(doc(db, "books", "1"), { book });
+  const snapshot = await getDoc(
+    collection(db, "users", user.uid, "library")
+  );
+
+  return snapshot.docs.map(doc => doc.data());
 }
 
+export async function saveBook(book) {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not logged in");
+
+  await setDoc(
+    doc(db, "users", user.uid, "library", book.id),
+    book,
+    { merge: true }
+  );
+}
 
 export async function getFavoriteBooks() {
-  const data = JSON.parse(await LibraryFile())
-  return data.filter((book) => book.favorite === true || uid === user.uid)  
+  const data = await LibraryFile();
+  return data.filter(book => book.favorite === true);
 }
 
 export async function getFinishedBooks() {
-  const data = JSON.parse(await LibraryFile())
-  return data.filter((book) => book.finished === true || uid === user.uid)  
+  const data = await LibraryFile();
+  return data.filter(book => book.finished === true);
 }
 
-
 export async function updateLibrary(book) {
-  const userLibrary = JSON.parse(await LibraryFile())
-  const index = userLibrary.findIndex((item) => item.id === book.id || uid === user.uid)
-  
-  if(index >= 0) {
-    userLibrary[index] = {
-      ...userLibrary[index],
-      ...book
-    }
-  }
-  else {
-    userLibrary.push(book)
-  }
-  await saveBook(userLibrary)
-  return book
+  await saveBook(book);
+  return book;
 }
 
 export async function addFavorite(id) {

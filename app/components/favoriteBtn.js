@@ -1,35 +1,44 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { BsBookmark, BsBookmarkFill } from "react-icons/bs"
+import { useAppSelector } from "../redux/hooks"
+import { addFavorite, removeFavorite, getFavoriteBooks } from "../redux/books"
+import { useDispatch } from "react-redux"
+import { openModal } from "../redux/features/openLoginSlice"
 
+export default function FavoriteBtn({ book }) {
+  const [isFavorite, setIsFavorite] = useState(false)
+  const user = useAppSelector(state => state.user);
+  const dispatch = useDispatch()
 
-export default function FavoriteBtn({ book, initialFavorite }) {
-  const [isFavorite, setIsFavorite] = useState(initialFavorite)
+  useEffect(() => {
+    setIsFavorite(false);
+    if (!user) return;
 
-  async function handleAddFavorite() {
-    const response = await fetch(`/api/library/${book.id}`, {
-      method: "PATCH",
-    });
-
-    if (!response.ok) {
-      console.error("Could not add favorite");
-      return;
+    async function checkFavorite() {
+      const favorites = await getFavoriteBooks();
+      setIsFavorite(favorites.some(item => item.id === book.id));
     }
 
+    checkFavorite().catch(console.error);
+  }, [user, book.id]);
+
+  async function handleAddFavorite() {
+    if (!user) {
+      dispatch(openModal());
+      return;
+    }
+    await addFavorite(book.id);
     setIsFavorite(true);
   }
 
   async function handleRemoveFavorite() {
-    const response = await fetch(`/api/library/${book.id}`, {
-      method: "DELETE",
-    });
-
-    if (!response.ok) {
-      console.error("Could not remove favorite");
+    if (!user) {
+      dispatch(openModal());
       return;
     }
-
+    await removeFavorite(book.id);
     setIsFavorite(false);
   }
 
