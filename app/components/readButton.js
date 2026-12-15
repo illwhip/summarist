@@ -7,7 +7,6 @@ import { getAuth } from "firebase/auth"
 import { app } from "@/app/firebase/init"
 import { checkSubStatus } from "../firebase/checkSubStatus"
 import { useAppSelector } from "@/app/redux/hooks"
-import CreateModal from "./createModal"
 import { openModal } from "../redux/features/openLoginSlice"
 import { useAppDispatch } from '../redux/hooks'
 
@@ -28,14 +27,21 @@ export default function ReadButton({ id, subReq, text }){
       checkPremium()
     }, [app, auth.currentUser?.uid])
 
-  return(
-    <Link href={!user ? dispatch(() => openModal()) : !subReq ? `/app/bookPlayer/${id}` : isPremium ? `/app/bookPlayer/${id}` : "/sales" }  >
-      <button 
-        className="read__book" 
-      >
-        <LuBookOpenText /> {text}
-      </button>
-      <CreateModal />
+  return !user ? (
+    <button
+      className="read__book"
+      onClick={() => dispatch(openModal())}
+    >
+      <LuBookOpenText /> {text}
+    </button>
+    ) : (
+    <Link
+      className="read__book"
+      href={!subReq || isPremium
+        ? `/app/bookPlayer/${id}`
+        : "/sales"}
+    >
+      <LuBookOpenText /> {text}
     </Link>
   )
 }
