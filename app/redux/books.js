@@ -1,5 +1,5 @@
 import { findBook } from "./functions"
-import { collection, doc, getDoc, setDoc } from "firebase/firestore"
+import { collection, doc, getDocs, setDoc } from "firebase/firestore"
 import { auth, db } from "../firebase/init";
 
 
@@ -7,7 +7,7 @@ export async function LibraryFile() {
   const user = auth.currentUser;
   if (!user) return [];
 
-  const snapshot = await getDoc(
+  const snapshot = await getDocs(
     collection(db, "users", user.uid, "library")
   );
 
@@ -47,8 +47,7 @@ export async function addFavorite(id) {
 
   const favoriteBook = {
     ...foundBook,
-    favorite: true,
-    uid: user.uid
+    favorite: true
   }
   return updateLibrary(favoriteBook)
 }
@@ -72,8 +71,7 @@ export async function markFinished(id) {
 
   const finishedBook = {
     ...foundBook,
-    finished: true,
-    uid: user.uid
+    finished: true
   }
   return updateLibrary(finishedBook)
 }
