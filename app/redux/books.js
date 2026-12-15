@@ -24,7 +24,10 @@ export async function updateLibrary(book) {
   const index = userLibrary.findIndex((item) => item.id === book.id)
   
   if(index >= 0) {
-    userLibrary[index] = book
+    userLibrary[index] = {
+      ...userLibrary[index],
+      ...book
+    }
   }
   else {
     userLibrary.push(book)
@@ -46,13 +49,15 @@ export async function addFavorite(id) {
 }
 
 export async function removeFavorite(id) {
-  const userLibrary = await getFavoriteBooks()
-  const remaining = userLibrary.filter((book) => book.id !== id)
-  
-  if(remaining.length === userLibrary.length) return false
+  const foundBook = await findBook(id)
 
-  await saveBook(remaining)
-  return true
+  if(!foundBook) return null
+
+  const favoriteBook = {
+    ...foundBook,
+    favorite: false,
+  }
+  return updateLibrary(favoriteBook)
 }
 
 export async function markFinished(id) {
